@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  # Feature branches are covered by their PR, so pushes only run on main (no duplicate runs).
+  push:
+    branches:
+      - main
+  # Every PR, without a paths filter: the main ruleset requires this check, and a skipped required check
+  # would block the merge forever.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write  # publish test reports as check runs
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest
+        run: pytest -v tests --junitxml=test-results/pytest.xml
+
+      - name: Publish test report
+        if: ${{ !cancelled() }}
+        uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
+        with:
+          check_name: Unit test report
+          report_paths: test-results/pytest.xml
+          detailed_summary: true
+          include_passed: true
