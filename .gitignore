@@ -1,0 +1,26 @@
+# project files
+.idea/
+*.iml
+.vscode/
+
+# Python tooling (tests, pre-commit)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+test-results/
+
+# Ansible (ansible-lint caches collections and roles here)
+.ansible/
+
+# Pre-commit
+.pre-commit-config.local.yaml
+
+# Secrets: .env files are never committed
+.env
+*.env
+
+# Models and test documents stay on the host, never in the repo
+*.gguf
+*.safetensors
+bench/data/
