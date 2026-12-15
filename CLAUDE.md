@@ -24,7 +24,8 @@ LLM runtimes as Docker containers on `deepthought` (192.168.1.8, Debian 13 trixi
 `raspi` and `dungeon` are production and not part of this repo. A shared `PreToolUse` guard from homelab-engineering
 (installed into `~/.claude`) blocks risky actions; don't work around a block, hand the user the command instead.
 
-Always pass `--limit <host>` to `ansible-playbook`; `deploy.yaml` refuses to run without it.
+`deploy.yaml` needs no `--limit` (one host), but the shared guard blocks `ansible-playbook` without it, so Claude
+passes `--limit deepthought`.
 
 ## Rules
 
@@ -43,14 +44,14 @@ Always pass `--limit <host>` to `ansible-playbook`; `deploy.yaml` refuses to run
 - `ollama/docker-compose.yaml` – the stack; image pinned by tag and digest, updated by Renovate
 - `ansible/` – `deploy.yaml`, `inventory/hosts.yaml`, `requirements.yaml`, the role `roles/ollama` and its Molecule
   scenario `molecule/default/` (no Docker daemon, no downloads: it checks files, directories and Modelfiles)
-- `tests/` – pytest tests (compose file, `--limit` guard, rulesets, repo settings, repo hygiene)
+- `tests/` – pytest tests (compose file, rulesets, repo settings, repo hygiene)
 
 ## Commands
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pre-commit install
 (cd ansible && ../.venv/bin/ansible-galaxy collection install -r requirements.yaml)
-.venv/bin/pytest tests                                  # unit tests (the --limit guard tests need the collections)
+.venv/bin/pytest tests                                  # unit tests
 (cd ansible && ../.venv/bin/molecule test)             # role test in a trixie container, needs Docker
 (cd ansible && ../.venv/bin/ansible-lint --strict)     # must report 0 findings (CI blocks)
 (cd ansible && ../.venv/bin/ansible-playbook deploy.yaml --limit deepthought --check --diff)

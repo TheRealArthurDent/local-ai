@@ -44,8 +44,8 @@ recommendation land in this repo.
 ```sh
 cd ansible
 ansible-galaxy collection install -r requirements.yaml
-ansible-playbook deploy.yaml --limit deepthought --check --diff
-ansible-playbook deploy.yaml --limit deepthought
+ansible-playbook deploy.yaml --check --diff
+ansible-playbook deploy.yaml
 ```
 
 The role downloads the model files (about 36 GB) once, checks them by sha256, and creates the model in Ollama.
