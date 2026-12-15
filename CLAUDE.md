@@ -57,9 +57,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/
 .venv/bin/pre-commit run --all-files                    # whitespace, YAML, gitleaks, renovate config, actionlint
 ```
 
-CI runs on every PR: unit tests (`tests.yaml`), Ansible lint and Molecule (`ansible.yaml`), codespell, zizmor (`zizmor.yaml`, workflow lint in the version of its
-pre-commit hook) and reviewdog (misspell, actionlint, yamllint, markdownlint). Required checks for `main` are in
-`.github/rulesets/`; a required job must run on every PR (no `paths` filter), or `tests/test_rulesets.py` fails.
+CI runs on every PR: unit tests (`tests.yaml`), Ansible lint and Molecule (`ansible.yaml`), codespell, zizmor
+(`zizmor.yaml`, workflow lint in the version of its pre-commit hook) and reviewdog (misspell, actionlint, yamllint,
+markdownlint). Required checks for `main` are in `.github/rulesets/`; a required job must run on every PR (no `paths`
+filter), or `tests/test_rulesets.py` fails.
 
 ## Conventions
 
