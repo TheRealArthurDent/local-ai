@@ -1,0 +1,444 @@
+{
+  "label": "llamacpp-qwen4-35b-ncmoe28-ub2048",
+  "base": "http://127.0.0.1:18080/v1",
+  "model": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002",
+  "time": "2026-12-13T18:55:39+0100",
+  "scenarios": {
+    "ha_voice/cold": {
+      "median_ttft_s": 7.08237760299744,
+      "median_gen_tps": 30.715864823128214,
+      "median_prompt_tps": 767.115268988287,
+      "median_prompt_tokens": 5433,
+      "median_completion_tokens": 20,
+      "runs": [
+        {
+          "ttft_s": 7.497749465001107,
+          "gen_tps": 29.629583327278382,
+          "prompt_tokens": 5434,
+          "completion_tokens": 59,
+          "total_s": 9.490108270001656,
+          "prompt_tps": 724.7508102752,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5434,
+            "prompt_ms": 7460.465,
+            "prompt_per_token_ms": 1.3729232609495767,
+            "prompt_per_second": 728.3728293075566,
+            "predicted_n": 59,
+            "predicted_ms": 1992.187,
+            "predicted_per_token_ms": 34.34805172413793,
+            "predicted_per_second": 29.11373279717215
+          },
+          "text": "Im Wohnzimmer sind mehrere Lichter eingeschaltet: das Deckenlicht, die Stehlampe, die Leselampe, die TV-Hintergrundbeleuchtung und der Weihnachtsbaum ist zwar aus, aber die anderen vier sind an. Soll ich alle zusammen ausschalten oder nur ein bestimmtes?"
+        },
+        {
+          "ttft_s": 7.08237760299744,
+          "gen_tps": 31.170224744992705,
+          "prompt_tokens": 5433,
+          "completion_tokens": 16,
+          "total_s": 7.598247333000472,
+          "prompt_tps": 767.115268988287,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5433,
+            "prompt_ms": 6982.773,
+            "prompt_per_token_ms": 1.285251794588625,
+            "prompt_per_second": 778.0576570368248,
+            "predicted_n": 16,
+            "predicted_ms": 515.705,
+            "predicted_per_token_ms": 34.38033333333333,
+            "predicted_per_second": 29.086396292454015
+          },
+          "text": "Im Kinderzimmer von Tim sind es gerade 22,4 Grad."
+        },
+        {
+          "ttft_s": 7.363679417001549,
+          "gen_tps": 28.793926864950137,
+          "prompt_tokens": 5433,
+          "completion_tokens": 20,
+          "total_s": 8.064068897001562,
+          "prompt_tps": 737.8105010188356,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5433,
+            "prompt_ms": 7257.901,
+            "prompt_per_token_ms": 1.3358919565617522,
+            "prompt_per_second": 748.5635309712823,
+            "predicted_n": 20,
+            "predicted_ms": 700.136,
+            "predicted_per_token_ms": 36.84926315789473,
+            "predicted_per_second": 27.137584697830135
+          },
+          "text": "Nein, die Terrassentür ist derzeit nicht abgeschlossen, sie ist entriegelt."
+        },
+        {
+          "ttft_s": 7.037222902999929,
+          "gen_tps": 32.32490660092193,
+          "prompt_tokens": 5434,
+          "completion_tokens": 13,
+          "total_s": 7.441718968999339,
+          "prompt_tps": 772.1796047818119,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5434,
+            "prompt_ms": 6933.398,
+            "prompt_per_token_ms": 1.275928965771071,
+            "prompt_per_second": 783.7426900922175,
+            "predicted_n": 13,
+            "predicted_ms": 404.374,
+            "predicted_per_token_ms": 33.697833333333335,
+            "predicted_per_second": 29.675498424725625
+          },
+          "text": "Die Heizung im Bad wird auf 22 Grad eingestellt."
+        },
+        {
+          "ttft_s": 6.9516494019990205,
+          "gen_tps": 30.715864823128214,
+          "prompt_tokens": 5432,
+          "completion_tokens": 43,
+          "total_s": 8.3525462409998,
+          "prompt_tps": 781.3972894602497,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5432,
+            "prompt_ms": 6853.934,
+            "prompt_per_token_ms": 1.2617698821796761,
+            "prompt_per_second": 792.5375412135571,
+            "predicted_n": 43,
+            "predicted_ms": 1400.831,
+            "predicted_per_token_ms": 33.353119047619046,
+            "predicted_per_second": 29.98220342068387
+          },
+          "text": "Nein, die Waschmaschine läuft nicht. Die Steckdose ist ausgeschaltet und der Leistungssensor zeigt null Watt. Allerdings meldet der Sensor „Waschmaschine fertig\", dass der Waschgang abgeschlossen ist."
+        }
+      ]
+    },
+    "ha_voice/warm": {
+      "median_ttft_s": 0.2981279710002127,
+      "median_gen_tps": 31.4066063563833,
+      "median_prompt_tps": 18173.403796439263,
+      "median_prompt_tokens": 5416,
+      "median_completion_tokens": 20,
+      "runs": [
+        {
+          "ttft_s": 7.127862567002012,
+          "gen_tps": 30.449702286461605,
+          "prompt_tokens": 5416,
+          "completion_tokens": 47,
+          "total_s": 8.67207799800235,
+          "prompt_tps": 759.8350766572056,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 5416,
+            "prompt_ms": 6977.293,
+            "prompt_per_token_ms": 1.288274187592319,
+            "prompt_per_second": 776.2322723153521,
+            "predicted_n": 47,
+            "predicted_ms": 1544.057,
+            "predicted_per_token_ms": 33.566456521739134,
+            "predicted_per_second": 29.79164629285059
+          },
+          "text": "Das Wohnzimmer hat mehrere Lichter: das Deckenlicht, die Stehlampe, die Leselampe und die TV-Hintergrundbeleuchtung. Welches davon soll ich ausschalten, oder soll ich alle zusammen ausschalten?"
+        },
+        {
+          "ttft_s": 0.2981279710002127,
+          "gen_tps": 32.03964440356919,
+          "prompt_tokens": 5418,
+          "completion_tokens": 16,
+          "total_s": 0.7993730340022012,
+          "prompt_tps": 18173.403796439263,
+          "server_timings": {
+            "cache_n": 5397,
+            "prompt_n": 21,
+            "prompt_ms": 293.549,
+            "prompt_per_token_ms": 13.978523809523809,
+            "prompt_per_second": 71.5383121727548,
+            "predicted_n": 16,
+            "predicted_ms": 501.071,
+            "predicted_per_token_ms": 33.40473333333333,
+            "predicted_per_second": 29.935877350714765
+          },
+          "text": "Im Kinderzimmer von Tim sind es gerade 22,4 Grad."
+        },
+        {
+          "ttft_s": 0.28248434599663597,
+          "gen_tps": 31.4066063563833,
+          "prompt_tokens": 5416,
+          "completion_tokens": 20,
+          "total_s": 0.9204863399972965,
+          "prompt_tps": 19172.743823703768,
+          "server_timings": {
+            "cache_n": 5397,
+            "prompt_n": 19,
+            "prompt_ms": 278.278,
+            "prompt_per_token_ms": 14.646210526315791,
+            "prompt_per_second": 68.27704669431287,
+            "predicted_n": 20,
+            "predicted_ms": 637.826,
+            "predicted_per_token_ms": 33.56978947368421,
+            "predicted_per_second": 29.78868845108227
+          },
+          "text": "Nein, die Terrassentür ist nicht abgeschlossen, sie ist derzeit entriegelt."
+        },
+        {
+          "ttft_s": 0.30482283899982576,
+          "gen_tps": 31.908859193566546,
+          "prompt_tokens": 5419,
+          "completion_tokens": 13,
+          "total_s": 0.7138996609974129,
+          "prompt_tps": 17777.539300469205,
+          "server_timings": {
+            "cache_n": 5397,
+            "prompt_n": 22,
+            "prompt_ms": 300.633,
+            "prompt_per_token_ms": 13.665136363636362,
+            "prompt_per_second": 73.17892579989555,
+            "predicted_n": 13,
+            "predicted_ms": 408.934,
+            "predicted_per_token_ms": 34.07783333333334,
+            "predicted_per_second": 29.344588613321463
+          },
+          "text": "Ich stelle die Heizung im Bad auf 22 Grad."
+        },
+        {
+          "ttft_s": 0.2793399230031355,
+          "gen_tps": 31.05339986046725,
+          "prompt_tokens": 5415,
+          "completion_tokens": 42,
+          "total_s": 1.6323761680032476,
+          "prompt_tps": 19384.984222034094,
+          "server_timings": {
+            "cache_n": 5397,
+            "prompt_n": 18,
+            "prompt_ms": 275.109,
+            "prompt_per_token_ms": 15.283833333333332,
+            "prompt_per_second": 65.42861193199786,
+            "predicted_n": 42,
+            "predicted_ms": 1352.933,
+            "predicted_per_token_ms": 32.998365853658534,
+            "predicted_per_second": 30.304530970861087
+          },
+          "text": "Nein, die Waschmaschine läuft nicht. Die Steckdose ist aus und der Leistungssensor zeigt null Watt. Allerdings meldet der Sensor „Waschmaschine fertig\", dass der Waschgang abgeschlossen ist."
+        }
+      ]
+    },
+    "short_question/cold": {
+      "median_ttft_s": 1.0020472890028032,
+      "median_gen_tps": 30.37319866954788,
+      "median_prompt_tps": 70.92990015378386,
+      "median_prompt_tokens": 72,
+      "median_completion_tokens": 256,
+      "runs": [
+        {
+          "ttft_s": 1.105295171000762,
+          "gen_tps": 30.586779545519875,
+          "prompt_tokens": 75,
+          "completion_tokens": 133,
+          "total_s": 5.453979802001413,
+          "prompt_tps": 67.85517748357945,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 75,
+            "prompt_ms": 1008.711,
+            "prompt_per_token_ms": 13.44948,
+            "prompt_per_second": 74.35231696690131,
+            "predicted_n": 133,
+            "predicted_ms": 4348.703,
+            "predicted_per_token_ms": 32.9447196969697,
+            "predicted_per_second": 30.35387792636103
+          },
+          "text": "Der Himmel ist blau, weil die Sonnenstrahlen, wenn sie auf die Erdatmosphäre treffen, an den kleinen Gasmolekülen in der Luft (hauptsächlich Stickstoff und Sauerstoff) zerstreut werden – ein Effekt namens Rayleigh-Streuung. Kurzwellige Lichtwellen wie Blau und Violett werden dabei much stärker gestreut als langwelligeres Rot oder Gelb. Unser Auge nimmt Blau jedoch als dominierende Farbe wahr, weil wir weniger empfindlich für Violett sind und die Sonnenstrahlung im Violettbereich relativ schwächer ist. Deshalb erscheint uns der Himmel am klaren Tag blau."
+        },
+        {
+          "ttft_s": 0.9661359609999636,
+          "gen_tps": 30.247857452588093,
+          "prompt_tokens": 67,
+          "completion_tokens": 256,
+          "total_s": 9.3965784610009,
+          "prompt_tps": 69.34841751532994,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 67,
+            "prompt_ms": 939.082,
+            "prompt_per_token_ms": 14.016149253731344,
+            "prompt_per_second": 71.34627221052048,
+            "predicted_n": 256,
+            "predicted_ms": 8430.433,
+            "predicted_per_token_ms": 33.06052156862746,
+            "predicted_per_second": 30.247556679473043
+          },
+          "text": "# Unterschied zwischen Wetter und Klima\n\n## Wetter\nDas **Wetter** beschreibt den **kurzfristigen** Zustand der Atmosphäre an einem bestimmten Ort zu einem bestimmten Zeitpunkt. Es kann sich von Stunde zu Stunde oder Tag zu Tag stark ändern.\n\n**Beispiele:**\n- „Heute ist es sonnig mit 25 °C.\"\n- „Morgen wird es regnen.\"\n- „In diesem Winter gab es viele Schneetage.\"\n\n---\n\n## Klima\nDas **Klima** beschreibt das **langfristige Muster** der Wetterbedingungen in einer Region – typischerweise über einen Zeitraum von **30 Jahren oder mehr** (laut Weltmeteorologischer Organisation).\n\n**Beispiele:**\n- „Die Sahara ist eine heiße Wüstenregion.\"\n- „Mitteleuropa hat ein gemäßigtes Klima.\"\n- „Das arktische Klima ist extrem kalt.\"\n\n---\n\n## Die wichtigsten Unterschiede im Überblick\n\n| Merkmal | Wetter | Klima |\n|---|---|---|\n| **Zeitraum** | Kurzfristig (Minuten bis Tage) | Langfristig (Jahrzehnte) |\n| **Veränderlichkeit** | Sehr variabel | Relativ beständig |\n| **"
+        },
+        {
+          "ttft_s": 0.9951262239992502,
+          "gen_tps": 30.40942532233352,
+          "prompt_tokens": 72,
+          "completion_tokens": 256,
+          "total_s": 9.380796509998618,
+          "prompt_tps": 72.35263051419118,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 72,
+            "prompt_ms": 968.424,
+            "prompt_per_token_ms": 13.450333333333333,
+            "prompt_per_second": 74.34759981165274,
+            "predicted_n": 256,
+            "predicted_ms": 8385.603,
+            "predicted_per_token_ms": 32.88471764705882,
+            "predicted_per_second": 30.409262160395624
+          },
+          "text": "## Wie funktioniert eine Wärmepumpe? 🌡️\n\nEine Wärmepumpe entzieht einem niedertemperären Wärmequellen (z. B. Erde, Grundwasser oder Außenluft) thermische Energie und hebt dieses Temperaturniveau mit einem **Kältekreislauf** auf ein höheres Temperaturniveau – typischerweise für die Heizung von Gebäuden.\n\n**Die vier Hauptkomponenten:**\n\n1. **Verdampfer** – Ein Kältemittel verdampft bei niedriger Temperatur und nimmt dabei Wärme aus der Quelle auf.\n2. **Verdichter** – Der Verdichter komprimiert das Kältemitteldampf, wodurch Druck und Temperatur steigen.\n3. **Kondensator** – Das heiße Kältemittel gibt seine Wärme an das Heizsystem (z. B. Fußbodenheizung) ab und verflüssigt sich.\n4. **Expansionsventil** – Der Druck wird gesenkt, das Kältemittel kühlt ab und der Kreislauf beginnt von vorn.\n\n**Der Trick:** Durch den Einsatz von **Strom** (für den Verdichter) wird Wärme „von unten nach oben\" gepumpt."
+        },
+        {
+          "ttft_s": 1.029185150997364,
+          "gen_tps": 30.37319866954788,
+          "prompt_tokens": 73,
+          "completion_tokens": 235,
+          "total_s": 8.766523853999388,
+          "prompt_tps": 70.92990015378386,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 73,
+            "prompt_ms": 998.064,
+            "prompt_per_token_ms": 13.672109589041096,
+            "prompt_per_second": 73.14160214174642,
+            "predicted_n": 235,
+            "predicted_ms": 7737.3,
+            "predicted_per_token_ms": 33.065384615384616,
+            "predicted_per_second": 30.243108060951492
+          },
+          "text": "# Drei Tipps, um im Winter Heizkosten zu sparen\n\n1. **Richtig lüften:** Stoßlüften Sie mehrmals täglich für 5–10 Minuten die Fenster ganz auf, statt sie gekippt zu lassen. So bleibt die Wärme im Raum erhalten und die Luftfeuchtigkeit wird reguliert.\n\n2. **Heizung senken:** Absenken der Temperatur um nur 1 °C (z. B. nachts oder bei Abwesenheit) kann bis zu **6 % Heizkosten** sparen. Auch das Absenken auf 16–18 °C in weniger genutzten Räumen lohnt sich.\n\n3. **Heizkörper effizient nutzen:** Stellen Sie keine Möbel oder Vorhänge vor Heizkörper und legen Sie Reflektorfolie hinter Wärmekörpern an Außenwänden ein. So wird die Wärme besser in den Raum geleitet statt nach draußen absorbiert.\n\n**Bonus-Tipp:** Dichten Sie Undichtigkeiten an Fenstern und Türen mit Dichtband ab – kalte Zugluft ist ein häufiger Wärmeverlust. 🏠"
+        },
+        {
+          "ttft_s": 1.0020472890028032,
+          "gen_tps": 30.335668926893447,
+          "prompt_tokens": 72,
+          "completion_tokens": 256,
+          "total_s": 9.408111737000581,
+          "prompt_tps": 71.85289635547188,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 72,
+            "prompt_ms": 979.754,
+            "prompt_per_token_ms": 13.607694444444444,
+            "prompt_per_second": 73.48783470136381,
+            "predicted_n": 256,
+            "predicted_ms": 8406.014,
+            "predicted_per_token_ms": 32.964760784313725,
+            "predicted_per_second": 30.335424138004058
+          },
+          "text": "# Was ist ein Schaltjahr?\n\nEin **Schaltjahr** ist ein Jahr, das **366 Tage** hat – also einen Tag mehr als ein normales Jahr (365 Tage). Dieser zusätzliche Tag wird dem **Februar** hinzugefügt, der dann 29 statt 28 Tage hat.\n\n## Warum brauchen wir Schaltjahre?\n\nDer Grund liegt in der **Astronomie**:\n\n- Die **Erdumlaufzeit** um die Sonne (tropisches Jahr) beträgt etwa **365,2422 Tage** – also keine ganze Zahl.\n- Ein normales Jahr mit 365 Tagen würde also jedes Jahr eine kleine Differenz von ca. **0,24 Tagen** hinterlassen.\n- Nach **4 Jahren** addiert sich das auf etwa **1 Tag**, der durch den Schalttag ausgeglichen wird.\n\n## Die Regeln im Detail (gregorianischer Kalender)\n\nDamit die Korrektur möglichst genau ist, gilt:\n\n1. Ein Jahr ist ein **Schaltjahr**, wenn es durch **4** teilbar ist.\n2. **Aber:** Jahrhundertjahre (z. B. 1900, 2100)"
+        }
+      ]
+    },
+    "short_question/warm": {
+      "median_ttft_s": 0.3232400819979375,
+      "median_gen_tps": 30.619755710838447,
+      "median_prompt_tps": 166.62712248079345,
+      "median_prompt_tokens": 55,
+      "median_completion_tokens": 247,
+      "runs": [
+        {
+          "ttft_s": 0.8581215090016485,
+          "gen_tps": 30.971222471909577,
+          "prompt_tokens": 59,
+          "completion_tokens": 116,
+          "total_s": 4.604140141000244,
+          "prompt_tps": 68.75483178208816,
+          "server_timings": {
+            "cache_n": 0,
+            "prompt_n": 59,
+            "prompt_ms": 827.725,
+            "prompt_per_token_ms": 14.029237288135594,
+            "prompt_per_second": 71.27971246488869,
+            "predicted_n": 116,
+            "predicted_ms": 3746.003,
+            "predicted_per_token_ms": 32.57393913043478,
+            "predicted_per_second": 30.69938812115207
+          },
+          "text": "Der Himmel ist blau, weil die Sonnenstrahlen beim Durchgang durch die Erdatmosphäre an den Molekülen der Luft (vor allem Stickstoff und Sauerstoff) gestreut werden – ein Phänomen, das als **Rayleigh-Streuung** bekannt ist. Kurzwellige Lichtwellen (Blau und Violett) werden dabei much stärker gestreut als langwellige (Rot und Gelb). Obwohl die Sonne auch violettes Licht aussendet, nimmt unser Auge dieses kaum wahr, weshalb wir den Himmel überwiegend blau wahrnehmen."
+        },
+        {
+          "ttft_s": 0.3139448160000029,
+          "gen_tps": 30.726507631981093,
+          "prompt_tokens": 52,
+          "completion_tokens": 256,
+          "total_s": 8.613076704998093,
+          "prompt_tps": 165.63420496167555,
+          "server_timings": {
+            "cache_n": 33,
+            "prompt_n": 19,
+            "prompt_ms": 284.925,
+            "prompt_per_token_ms": 14.996052631578948,
+            "prompt_per_second": 66.68421514433624,
+            "predicted_n": 256,
+            "predicted_ms": 8299.076,
+            "predicted_per_token_ms": 32.54539607843137,
+            "predicted_per_second": 30.726312182223666
+          },
+          "text": "# Unterschied zwischen Wetter und Klima\n\n## Wetter\nDas **Wetter** beschreibt den **kurzfristigen** Zustand der Atmosphäre an einem bestimmten Ort zu einem bestimmten Zeitpunkt. Es kann sich von Stunde zu Stunde oder Tag zu Tag stark ändern.\n\n**Beispiele:**\n- „Heute ist es sonnig mit 25 °C.\"\n- „Morgen wird es regnen.\"\n- „Gerade weht ein starker Wind.\"\n\n---\n\n## Klima\nDas **Klima** beschreibt das **langfristige Muster** der Wetterbedingungen in einer Region – typischerweise über einen Zeitraum von **30 Jahren oder mehr** (laut Weltmeteorologischer Organisation WMO).\n\n**Beispiele:**\n- „Die Sahara hat ein trockenes Wüstenklima.\"\n- „Mitteleuropa hat ein gemäßigtes Klima mit warmen Sommern und kühlen Wintern.\"\n\n---\n\n## Die wichtigsten Unterschiede im Überblick\n\n| Merkmal | Wetter | Klima |\n|---|---|---|\n| **Zeitraum** | Kurzfristig (Minuten bis Tage) | Langfristig (Jahrzehnte) |\n| **Veränderlichkeit** | Sehr wechselhaft | Relativ beständig |\n"
+        },
+        {
+          "ttft_s": 0.3232400819979375,
+          "gen_tps": 30.58721728422961,
+          "prompt_tokens": 55,
+          "completion_tokens": 247,
+          "total_s": 8.398890501997812,
+          "prompt_tps": 170.15216572167228,
+          "server_timings": {
+            "cache_n": 33,
+            "prompt_n": 22,
+            "prompt_ms": 292.481,
+            "prompt_per_token_ms": 13.294590909090909,
+            "prompt_per_second": 75.21856120568516,
+            "predicted_n": 247,
+            "predicted_ms": 8075.623,
+            "predicted_per_token_ms": 32.82773577235772,
+            "predicted_per_second": 30.462046086103825
+          },
+          "text": "## Wie funktioniert eine Wärmepumpe?\n\nEine Wärmepumpe entzieht der Umgebung (Luft, Erde oder Grundwasser) thermische Energie und hebt deren Temperaturniveau, um Gebäude zu heizen.\n\n**Der Kreislauf im Kern:**\n\n1. **Verdampfer:** Ein Kältemittel nimmt Umgebungswärme auf und verdampft.\n2. **Verdichter:** Der Gas-Kältemittelkompressor erhöht Druck und Temperatur.\n3. **Verflüssiger:** Die heiße Energie wird ans Heizsystem (z. B. Fußbodenheizung) abgegeben.\n4. **Expansionsventil:** Der Druck sinkt, das Kältemittel kühlt ab – der Kreislauf beginnt von vorn.\n\n**Warum das effizient ist:** Mit 1 kWh Strom werden oft 3–5 kWh Wärme gefördert (JAZ = Jahresarbeitszahl). Die Pumpen nutzen also kostenlose Umweltenergie.\n\nKurz gesagt: Sie funktioniert wie ein Kühlschrank, nur in umgekehrter Richtung – sie „holt\" Wärme aus der Kälte und bringt sie dorthin, wo sie gebraucht wird."
+        },
+        {
+          "ttft_s": 0.33607973999824026,
+          "gen_tps": 30.550014014321174,
+          "prompt_tokens": 56,
+          "completion_tokens": 238,
+          "total_s": 8.126582782999321,
+          "prompt_tps": 166.62712248079345,
+          "server_timings": {
+            "cache_n": 33,
+            "prompt_n": 23,
+            "prompt_ms": 310.69,
+            "prompt_per_token_ms": 13.508260869565218,
+            "prompt_per_second": 74.02877466284721,
+            "predicted_n": 238,
+            "predicted_ms": 7790.51,
+            "predicted_per_token_ms": 32.87135021097046,
+            "predicted_per_second": 30.42162836579377
+          },
+          "text": "# Drei Tipps, um im Winter Heizkosten zu sparen\n\n1. **Richtig lüften:** Mehrmals täglich stoßlüften (Fenster ganz auf für 5–10 Minuten) statt gekippt zu lüften. So wird die Raumluft schnell ausgetauscht, ohne dass die Wände stark auskühlen.\n\n2. **Heizung runterregeln:** Die Temperatur um 1–2 °C senken (z. B. 19 °C statt 21 °C im Wohnzimmer) kann die Heizkosten um bis zu 10 % reduzieren. In nicht genutzten Räumen reicht es, die Ventile auf eine niedrigere Stufe zu stellen.\n\n3. **Nachträglich dämmen:** Zugluft unter Fenster- und Türbereichen mit Dichtbändern stoppen, Vorhänge nachts schließen und ggf. Hohlraumdeckungen oder Fassadendämmung in Betracht ziehen – das reduziert Wärmeverluste deutlich.\n\n**Bonus-Tipp:** Eine Uhrzeitsparnis von 60 Minuten pro Tag spart bis zu 6 % Heizenergie ein."
+        },
+        {
+          "ttft_s": 0.32055413700072677,
+          "gen_tps": 30.619755710838447,
+          "prompt_tokens": 54,
+          "completion_tokens": 256,
+          "total_s": 8.648641405001399,
+          "prompt_tps": 168.45828447341975,
+          "server_timings": {
+            "cache_n": 33,
+            "prompt_n": 21,
+            "prompt_ms": 295.94,
+            "prompt_per_token_ms": 14.092380952380953,
+            "prompt_per_second": 70.9603297965804,
+            "predicted_n": 256,
+            "predicted_ms": 8328.009,
+            "predicted_per_token_ms": 32.658858823529414,
+            "predicted_per_second": 30.619563451480417
+          },
+          "text": "# Was ist ein Schaltjahr?\n\nEin **Schaltjahr** ist ein Jahr, das **366 Tage** hat – also einen Tag mehr als ein normales Jahr (365 Tage). Dieser zusätzliche Tag wird als **29. Februar** eingefügt (normalerweise hat der Februar nur 28 Tage).\n\n## Warum brauchen wir Schaltjahre?\n\nDer Grund liegt in der **Astronomie**:\n\n- Die **Erdumlaufzeit** um die Sonne (ein tropisches Jahr) beträgt etwa **365,2422 Tage** – also nicht genau 365 Tage.\n- Würde man immer nur 365 Tage zählen, würde sich jedes Jahr eine Differenz von ca. **0,24 Tagen** (etwa 5 Stunden 49 Minuten) ergeben.\n- Nach **4 Jahren** wären das fast **ein ganzer Tag**, nach **100 Jahren** etwa **24 Tage**.\n- Ohne Korrektur würden die Jahreszeiten nach und nach **verschoben** – der Winter könnte irgendwann im Sommer liegen.\n\n## Die Schaltjahr-Regel\n\nDamit das Kalenderjahr möglichst genau mit der Erdumlaufzeit übereinstimmt, gilt:\n\n1"
+        }
+      ]
+    }
+  }
+}

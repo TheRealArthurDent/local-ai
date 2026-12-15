@@ -1,0 +1,2 @@
+FROM qwen4-35b
+PARAMETER num_batch 2048

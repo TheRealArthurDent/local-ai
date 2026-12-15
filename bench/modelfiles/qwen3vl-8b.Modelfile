@@ -1,0 +1,3 @@
+FROM /models/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf
+PARAMETER num_ctx 8192
+PARAMETER temperature 0

@@ -1,0 +1,134 @@
+{
+ "part1": [
+  {
+   "label": "llamacpp-qwen4-35b",
+   "prompt_id": "qa04",
+   "human": 5.0,
+   "judge": 5
+  },
+  {
+   "label": "llamacpp-qwen3vl-8b",
+   "prompt_id": "doc05",
+   "human": 2.0,
+   "judge": 2
+  },
+  {
+   "label": "strata-qwen4-compact",
+   "prompt_id": "qa04",
+   "human": 3.0,
+   "judge": 1
+  },
+  {
+   "label": "llamacpp-qwen4-35b",
+   "prompt_id": "qa01",
+   "human": 3.0,
+   "judge": 2
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "doc06",
+   "human": 5.0,
+   "judge": 5
+  },
+  {
+   "label": "vllm-qwen3vl-8b-awq",
+   "prompt_id": "doc05",
+   "human": 2.0,
+   "judge": 2
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "qa01",
+   "human": 4.0,
+   "judge": 5
+  },
+  {
+   "label": "llamacpp-qwen4-35b",
+   "prompt_id": "qa05",
+   "human": 4.5,
+   "judge": 3
+  },
+  {
+   "label": "vllm-qwen3vl-8b-awq",
+   "prompt_id": "doc06",
+   "human": 5.0,
+   "judge": 2
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "doc05",
+   "human": 5.0,
+   "judge": 5
+  },
+  {
+   "label": "llamacpp-qwen3vl-8b",
+   "prompt_id": "qa05",
+   "human": 1.0,
+   "judge": 1
+  },
+  {
+   "label": "llamacpp-qwen35-4b",
+   "prompt_id": "doc07",
+   "human": 5.0,
+   "judge": 5
+  },
+  {
+   "label": "vllm-qwen3vl-8b-awq",
+   "prompt_id": "doc07",
+   "human": 4.0,
+   "judge": 3
+  },
+  {
+   "label": "llamacpp-qwen35-4b",
+   "prompt_id": "qa06",
+   "human": 3.5,
+   "judge": 2
+  },
+  {
+   "label": "llamacpp-qwen4-35b",
+   "prompt_id": "doc06",
+   "human": 4.0,
+   "judge": 3
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "qa06",
+   "human": 5.0,
+   "judge": 4
+  },
+  {
+   "label": "llamacpp-qwen35-4b",
+   "prompt_id": "qa04",
+   "human": 4.0,
+   "judge": 2
+  },
+  {
+   "label": "llamacpp-qwen4-35b",
+   "prompt_id": "doc05",
+   "human": 4.0,
+   "judge": 4
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "qa05",
+   "human": 2.0,
+   "judge": 1
+  },
+  {
+   "label": "llamacpp-gemma4-12b",
+   "prompt_id": "doc07",
+   "human": 4.0,
+   "judge": 4
+  }
+ ],
+ "part2_ollama_qwen4": {
+  "ha01": 5.0,
+  "ha02": 5.0,
+  "ha03": 5.0,
+  "ha04": 3.0,
+  "ha05": 5.0,
+  "ha06": 3.0,
+  "ha07": 4.0,
+  "ha08": 1.0
+ }
+}

@@ -1,0 +1,406 @@
+[
+ {
+  "correspondent": "Hausverwaltung Kranich & Söhne",
+  "document_type": "Rechnung",
+  "tags": [
+   "Heizung",
+   "Miete",
+   "Wasser"
+  ],
+  "title": "Betriebskostenabrechnung 2025",
+  "text": "Hausverwaltung Kranich & Söhne GmbH\nBetriebskostenabrechnung 2025\nHeizung und Warmwasser 1.512,30 €, Wasser 418,90 €, Müll 236,00 €. Nachzahlung 226,40 € bis 15.01.2027.",
+  "id": "cls01"
+ },
+ {
+  "correspondent": "Paketblitz Versand",
+  "document_type": "Rechnung",
+  "tags": [
+   "Garantie",
+   "Online-Kauf"
+  ],
+  "title": "Rechnung Online-Bestellung",
+  "text": "Paketblitz Versand GmbH\nRechnung zur Bestellung 198695\n1 × Akku-Bohrschrauber 18 V, 89,99 €, Versand 0,00 €. 2 Jahre Herstellergarantie. Rückgabe 30 Tage.",
+  "id": "cls02"
+ },
+ {
+  "correspondent": "Wasserverband Fulda-Nord",
+  "document_type": "Bescheid",
+  "tags": [
+   "Wasser"
+  ],
+  "title": "Gebührenbescheid Wasser/Abwasser",
+  "text": "Wasserverband Fulda-Nord\nGebührenbescheid 2026\nFrischwasser 112 m³ × 2,41 €, Abwasser 112 m³ × 3,05 €. Gesamt 611,52 €. Fällig in vier Raten.",
+  "id": "cls03"
+ },
+ {
+  "correspondent": "Musterversicherung AG",
+  "document_type": "Versicherungsschein",
+  "tags": [
+   "Versicherung"
+  ],
+  "title": "Versicherungsschein Haftpflicht",
+  "text": "Musterversicherung AG\nVersicherungsschein Nr. PH-3323\nPrivathaftpflicht, Deckungssumme 10 Mio. €, Jahresbeitrag 148,20 €, Beginn 01.01.2027.",
+  "id": "cls04"
+ },
+ {
+  "correspondent": "Finanzamt Kassel II",
+  "document_type": "Bescheid",
+  "tags": [
+   "Erstattung",
+   "Steuer"
+  ],
+  "title": "Einkommensteuerbescheid 2025",
+  "text": "Finanzamt Kassel II\nBescheid für 2025 über Einkommensteuer\nFestgesetzt: 5.112,00 €. Bereits gezahlt: 5.510,00 €. Erstattung: 398,00 €.",
+  "id": "cls05"
+ },
+ {
+  "correspondent": "Muster GmbH",
+  "document_type": "Lohnabrechnung",
+  "tags": [
+   "Gehalt"
+  ],
+  "title": "Entgeltabrechnung November 2026",
+  "text": "Muster GmbH · Personalabteilung\nEntgeltabrechnung November 2026\nGesamtbrutto 3.990,00 €, Lohnsteuer 482,25 €, Sozialversicherung 833,91 €, Auszahlung 2.673,84 €.",
+  "id": "cls06"
+ },
+ {
+  "correspondent": "Stadtwerke Kassel-Land",
+  "document_type": "Rechnung",
+  "tags": [
+   "Strom"
+  ],
+  "title": "Jahresabrechnung Strom",
+  "text": "Stadtwerke Kassel-Land\nJahresabrechnung Strom 2026\nVerbrauch 3412 kWh, Arbeitspreis 0,3120 €/kWh, Grundpreis 12,90 € im Monat.\nGesamtbetrag 1.219,34 €, abzüglich Abschläge 1.104,00 €. Nachzahlung fällig bis 10.01.2026.",
+  "id": "cls07"
+ },
+ {
+  "correspondent": "Kita Sonnenblume",
+  "document_type": "Schreiben",
+  "tags": [
+   "Kinder"
+  ],
+  "title": "Schließtage Kita 2027",
+  "text": "Kita Sonnenblume\nLiebe Eltern,\ndie Kita schließt vom 24.12.2026 bis 01.01.2027 sowie am 05.02.2027. Elternbeitrag 2027 unverändert 185,00 €.",
+  "id": "cls08"
+ },
+ {
+  "correspondent": "Krankenkasse Gesundplus",
+  "document_type": "Bescheid",
+  "tags": [
+   "Gesundheit",
+   "Versicherung"
+  ],
+  "title": "Beitragsbescheid Krankenkasse",
+  "text": "Krankenkasse Gesundplus\nBeitragsbescheid 2027\nDer Zusatzbeitrag steigt auf 2,9 %. Ihr monatlicher Beitrag beträgt ab 01.01.2027 338,15 €. Sonderkündigungsrecht.",
+  "id": "cls09"
+ },
+ {
+  "correspondent": "Testbank Kassel eG",
+  "document_type": "Kontoauszug",
+  "tags": [
+   "Bank"
+  ],
+  "title": "Kontoauszug 10/2026",
+  "text": "Testbank Kassel eG\nKontoauszug Nr. 10/2026\nAlter Kontostand 1.523,40 €\n01.10. Miete -890,00\n03.10. Gehalt Muster GmbH +2.754,12\nNeuer Kontostand 3.387,52 €",
+  "id": "cls10"
+ },
+ {
+  "correspondent": "Paketblitz Versand",
+  "document_type": "Rechnung",
+  "tags": [
+   "Garantie",
+   "Online-Kauf"
+  ],
+  "title": "Rechnung Online-Bestellung",
+  "text": "Paketblitz Versand GmbH\nRechnung zur Bestellung 972102\n1 × Akku-Bohrschrauber 18 V, 89,99 €, Versand 0,00 €. 2 Jahre Herstellergarantie. Rückgabe 30 Tage.",
+  "id": "cls11"
+ },
+ {
+  "correspondent": "Praxis Dr. Sommer",
+  "document_type": "Rechnung",
+  "tags": [
+   "Gesundheit"
+  ],
+  "title": "Privatrechnung Zahnarzt",
+  "text": "Praxis Dr. med. K. Sommer\nPrivatliquidation nach GOZ\nProfessionelle Zahnreinigung, Behandlungsdatum 28.11.2026. Rechnungsbetrag 98,40 €, zahlbar in 30 Tagen.",
+  "id": "cls12"
+ },
+ {
+  "correspondent": "Funkfix Telekommunikation",
+  "document_type": "Vertrag",
+  "tags": [
+   "Telefon & Internet"
+  ],
+  "title": "Mobilfunkvertrag",
+  "text": "Funkfix Telekommunikation GmbH\nAuftragsbestätigung Mobilfunkvertrag\nTarif Smart 20 GB, 14,99 € monatlich, Mindestlaufzeit 24 Monate, Vertragsbeginn 01.12.2026.",
+  "id": "cls13"
+ },
+ {
+  "correspondent": "Musterversicherung AG",
+  "document_type": "Schreiben",
+  "tags": [
+   "Preiserhöhung",
+   "Versicherung"
+  ],
+  "title": "Beitragsanpassung Versicherung",
+  "text": "Musterversicherung AG\nBeitragsanpassung zum 01.01.2027\nIhr Jahresbeitrag erhöht sich von 148,20 € auf 156,90 €. Sonderkündigungsrecht innerhalb eines Monats.",
+  "id": "cls14"
+ },
+ {
+  "correspondent": "Praxis Dr. Sommer",
+  "document_type": "Rechnung",
+  "tags": [
+   "Gesundheit"
+  ],
+  "title": "Privatrechnung Zahnarzt",
+  "text": "Praxis Dr. med. K. Sommer\nPrivatliquidation nach GOZ\nProfessionelle Zahnreinigung, Behandlungsdatum 26.11.2026. Rechnungsbetrag 98,40 €, zahlbar in 30 Tagen.",
+  "id": "cls15"
+ },
+ {
+  "correspondent": "Funkfix Telekommunikation",
+  "document_type": "Mahnung",
+  "tags": [
+   "Frist",
+   "Telefon & Internet"
+  ],
+  "title": "Zahlungserinnerung Mobilfunk",
+  "text": "Funkfix Telekommunikation GmbH\nZahlungserinnerung\nDie Rechnung vom 06.10.2026 über 14,99 € ist noch offen. Bitte zahlen Sie bis 26.12.2026, sonst berechnen wir 5,00 € Mahngebühr.",
+  "id": "cls16"
+ },
+ {
+  "correspondent": "Hausverwaltung Kranich & Söhne",
+  "document_type": "Schreiben",
+  "tags": [
+   "Miete",
+   "Preiserhöhung"
+  ],
+  "title": "Mieterhöhung",
+  "text": "Hausverwaltung Kranich & Söhne GmbH\nMieterhöhung nach § 558 BGB\nDie Nettokaltmiete steigt ab 01.03.2027 von 780,00 € auf 820,00 €. Bitte stimmen Sie bis 17.01.2026 schriftlich zu.",
+  "id": "cls17"
+ },
+ {
+  "correspondent": "Hausverwaltung Kranich & Söhne",
+  "document_type": "Schreiben",
+  "tags": [
+   "Miete",
+   "Preiserhöhung"
+  ],
+  "title": "Mieterhöhung",
+  "text": "Hausverwaltung Kranich & Söhne GmbH\nMieterhöhung nach § 558 BGB\nDie Nettokaltmiete steigt ab 01.03.2027 von 780,00 € auf 820,00 €. Bitte stimmen Sie bis 18.01.2026 schriftlich zu.",
+  "id": "cls18"
+ },
+ {
+  "correspondent": "Kfz-Werkstatt Radwechsel",
+  "document_type": "Rechnung",
+  "tags": [
+   "Auto",
+   "Handwerker"
+  ],
+  "title": "Rechnung Inspektion",
+  "text": "Kfz-Werkstatt Radwechsel\nRechnung\nFahrzeug VW Golf KS-AB 123. Inspektion nach Herstellervorgabe, Ölwechsel. Summe 472,00 €.",
+  "id": "cls19"
+ },
+ {
+  "correspondent": "Stadtwerke Kassel-Land",
+  "document_type": "Rechnung",
+  "tags": [
+   "Strom"
+  ],
+  "title": "Jahresabrechnung Strom",
+  "text": "Stadtwerke Kassel-Land\nJahresabrechnung Strom 2026\nVerbrauch 3412 kWh, Arbeitspreis 0,3120 €/kWh, Grundpreis 12,90 € im Monat.\nGesamtbetrag 1.219,34 €, abzüglich Abschläge 1.104,00 €. Nachzahlung fällig bis 28.01.2026.",
+  "id": "cls20"
+ },
+ {
+  "correspondent": "Funkfix Telekommunikation",
+  "document_type": "Mahnung",
+  "tags": [
+   "Frist",
+   "Telefon & Internet"
+  ],
+  "title": "Zahlungserinnerung Mobilfunk",
+  "text": "Funkfix Telekommunikation GmbH\nZahlungserinnerung\nDie Rechnung vom 20.10.2026 über 14,99 € ist noch offen. Bitte zahlen Sie bis 13.12.2026, sonst berechnen wir 5,00 € Mahngebühr.",
+  "id": "cls21"
+ },
+ {
+  "correspondent": "Kita Sonnenblume",
+  "document_type": "Schreiben",
+  "tags": [
+   "Kinder"
+  ],
+  "title": "Schließtage Kita 2027",
+  "text": "Kita Sonnenblume\nLiebe Eltern,\ndie Kita schließt vom 24.12.2026 bis 01.01.2027 sowie am 05.02.2027. Elternbeitrag 2027 unverändert 185,00 €.",
+  "id": "cls22"
+ },
+ {
+  "correspondent": "Stadtwerke Kassel-Land",
+  "document_type": "Schreiben",
+  "tags": [
+   "Preiserhöhung",
+   "Strom"
+  ],
+  "title": "Preisanpassung Strom",
+  "text": "Stadtwerke Kassel-Land\nIhr Stromtarif: Preisanpassung zum 01.03.2027\nDer Arbeitspreis steigt von 0,3120 € auf 0,3390 € je kWh. Sie haben ein Sonderkündigungsrecht bis zum Inkrafttreten.",
+  "id": "cls23"
+ },
+ {
+  "correspondent": "Hausverwaltung Kranich & Söhne",
+  "document_type": "Rechnung",
+  "tags": [
+   "Heizung",
+   "Miete",
+   "Wasser"
+  ],
+  "title": "Betriebskostenabrechnung 2025",
+  "text": "Hausverwaltung Kranich & Söhne GmbH\nBetriebskostenabrechnung 2025\nHeizung und Warmwasser 1.512,30 €, Wasser 418,90 €, Müll 236,00 €. Nachzahlung 206,40 € bis 15.01.2027.",
+  "id": "cls24"
+ },
+ {
+  "correspondent": "Krankenkasse Gesundplus",
+  "document_type": "Bescheid",
+  "tags": [
+   "Gesundheit",
+   "Versicherung"
+  ],
+  "title": "Beitragsbescheid Krankenkasse",
+  "text": "Krankenkasse Gesundplus\nBeitragsbescheid 2027\nDer Zusatzbeitrag steigt auf 2,9 %. Ihr monatlicher Beitrag beträgt ab 01.01.2027 338,15 €. Sonderkündigungsrecht.",
+  "id": "cls25"
+ },
+ {
+  "correspondent": "Muster GmbH",
+  "document_type": "Lohnabrechnung",
+  "tags": [
+   "Gehalt"
+  ],
+  "title": "Entgeltabrechnung Oktober 2026",
+  "text": "Muster GmbH · Personalabteilung\nEntgeltabrechnung Oktober 2026\nGesamtbrutto 3.990,00 €, Lohnsteuer 482,25 €, Sozialversicherung 833,91 €, Auszahlung 2.673,84 €.",
+  "id": "cls26"
+ },
+ {
+  "correspondent": "Wasserverband Fulda-Nord",
+  "document_type": "Bescheid",
+  "tags": [
+   "Wasser"
+  ],
+  "title": "Gebührenbescheid Wasser/Abwasser",
+  "text": "Wasserverband Fulda-Nord\nGebührenbescheid 2026\nFrischwasser 112 m³ × 2,41 €, Abwasser 112 m³ × 3,05 €. Gesamt 611,52 €. Fällig in vier Raten.",
+  "id": "cls27"
+ },
+ {
+  "correspondent": "Gesamtschule Am Park",
+  "document_type": "Schreiben",
+  "tags": [
+   "Frist",
+   "Kinder",
+   "Schule"
+  ],
+  "title": "Elternbrief Wintersportwoche",
+  "text": "Gesamtschule Am Park\nElternbrief Klasse 6b\nAnmeldung zur Wintersportwoche bis 16.12.2026, Eigenanteil 185,00 €. Weihnachtskonzert am 17.12. um 18 Uhr.",
+  "id": "cls28"
+ },
+ {
+  "correspondent": "Gesamtschule Am Park",
+  "document_type": "Schreiben",
+  "tags": [
+   "Frist",
+   "Kinder",
+   "Schule"
+  ],
+  "title": "Elternbrief Wintersportwoche",
+  "text": "Gesamtschule Am Park\nElternbrief Klasse 6b\nAnmeldung zur Wintersportwoche bis 16.12.2026, Eigenanteil 185,00 €. Weihnachtskonzert am 17.12. um 18 Uhr.",
+  "id": "cls29"
+ },
+ {
+  "correspondent": "Elektro Vogt",
+  "document_type": "Rechnung",
+  "tags": [
+   "Handwerker"
+  ],
+  "title": "Rechnung Elektroarbeiten",
+  "text": "Elektro Vogt Meisterbetrieb\nRechnung Nr. 2026-9387\nAustausch FI-Schutzschalter, Montage Steckdose, Anfahrt. Rechnungsbetrag 362,36 €. Lohnanteil 205,87 € (§ 35a EStG).",
+  "id": "cls30"
+ },
+ {
+  "correspondent": "Testbank Kassel eG",
+  "document_type": "Kontoauszug",
+  "tags": [
+   "Bank"
+  ],
+  "title": "Kontoauszug 11/2026",
+  "text": "Testbank Kassel eG\nKontoauszug Nr. 11/2026\nAlter Kontostand 1.523,40 €\n01.11. Miete -890,00\n03.11. Gehalt Muster GmbH +2.754,12\nNeuer Kontostand 3.387,52 €",
+  "id": "cls31"
+ },
+ {
+  "correspondent": "Stadtwerke Kassel-Land",
+  "document_type": "Schreiben",
+  "tags": [
+   "Preiserhöhung",
+   "Strom"
+  ],
+  "title": "Preisanpassung Strom",
+  "text": "Stadtwerke Kassel-Land\nIhr Stromtarif: Preisanpassung zum 01.02.2027\nDer Arbeitspreis steigt von 0,3120 € auf 0,3390 € je kWh. Sie haben ein Sonderkündigungsrecht bis zum Inkrafttreten.",
+  "id": "cls32"
+ },
+ {
+  "correspondent": "Kfz-Werkstatt Radwechsel",
+  "document_type": "Rechnung",
+  "tags": [
+   "Auto",
+   "Handwerker"
+  ],
+  "title": "Rechnung Bremsen",
+  "text": "Kfz-Werkstatt Radwechsel\nRechnung\nFahrzeug VW Golf KS-AB 123. Bremsbeläge und Bremsscheiben vorn erneuert. Summe 289,90 €.",
+  "id": "cls33"
+ },
+ {
+  "correspondent": "Funkfix Telekommunikation",
+  "document_type": "Vertrag",
+  "tags": [
+   "Telefon & Internet"
+  ],
+  "title": "Mobilfunkvertrag",
+  "text": "Funkfix Telekommunikation GmbH\nAuftragsbestätigung Mobilfunkvertrag\nTarif Smart 20 GB, 14,99 € monatlich, Mindestlaufzeit 24 Monate, Vertragsbeginn 01.12.2026.",
+  "id": "cls34"
+ },
+ {
+  "correspondent": "Musterversicherung AG",
+  "document_type": "Versicherungsschein",
+  "tags": [
+   "Versicherung"
+  ],
+  "title": "Versicherungsschein Hausrat",
+  "text": "Musterversicherung AG\nVersicherungsschein Nr. HR-8629\nHausratversicherung, Versicherungssumme 65.000 €, Jahresbeitrag 89,90 €, Beginn 01.01.2027.",
+  "id": "cls35"
+ },
+ {
+  "correspondent": "Musterversicherung AG",
+  "document_type": "Schreiben",
+  "tags": [
+   "Preiserhöhung",
+   "Versicherung"
+  ],
+  "title": "Beitragsanpassung Versicherung",
+  "text": "Musterversicherung AG\nBeitragsanpassung zum 01.01.2027\nIhr Jahresbeitrag erhöht sich von 148,20 € auf 156,90 €. Sonderkündigungsrecht innerhalb eines Monats.",
+  "id": "cls36"
+ },
+ {
+  "correspondent": "Finanzamt Kassel II",
+  "document_type": "Bescheid",
+  "tags": [
+   "Erstattung",
+   "Steuer"
+  ],
+  "title": "Einkommensteuerbescheid 2025",
+  "text": "Finanzamt Kassel II\nBescheid für 2025 über Einkommensteuer\nFestgesetzt: 4.812,00 €. Bereits gezahlt: 5.390,00 €. Erstattung: 578,00 €.",
+  "id": "cls37"
+ },
+ {
+  "correspondent": "Elektro Vogt",
+  "document_type": "Rechnung",
+  "tags": [
+   "Handwerker"
+  ],
+  "title": "Rechnung Elektroarbeiten",
+  "text": "Elektro Vogt Meisterbetrieb\nRechnung Nr. 2026-8421\nAustausch FI-Schutzschalter, Montage Steckdose, Anfahrt. Rechnungsbetrag 362,36 €. Lohnanteil 205,87 € (§ 35a EStG).",
+  "id": "cls38"
+ }
+]

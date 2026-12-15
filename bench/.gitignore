@@ -1,0 +1,7 @@
+logs/
+.venv/
+build/
+paperless/img/
+paperless/docs/
+paperless/private/
+paperless/ocr/

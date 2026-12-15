@@ -1,0 +1,21 @@
+    0.0s retain=1 plug/online true
+    0.2s retain=0 plug/status/switch:0 src=init apower=98.2 V=236.2 aenergy=948.786
+    0.2s retain=0 plug/status/switch:0 src=init apower=98.2 V=236.2 aenergy=948.786
+    1.3s retain=0 plug/status/switch:0 src=init apower=114.1 V=235.9 aenergy=948.786
+    1.3s retain=0 plug/status/switch:0 src=init apower=114.1 V=235.9 aenergy=948.786
+    2.4s retain=0 plug/status/switch:0 src=init apower=123.0 V=235.9 aenergy=948.993
+    2.4s retain=0 plug/status/switch:0 src=init apower=123.0 V=235.9 aenergy=948.993
+    3.4s retain=0 plug/status/switch:0 src=init apower=271.1 V=235.2 aenergy=948.993
+    3.4s retain=0 plug/status/switch:0 src=init apower=271.1 V=235.2 aenergy=948.993
+   60.2s retain=0 plug/status/switch:0 src=init apower=273.5 V=234.9 aenergy=953.344
+   60.2s retain=0 plug/status/switch:0 src=init apower=273.5 V=234.9 aenergy=953.344
+  120.2s retain=0 plug/status/switch:0 src=init apower=273.2 V=234.7 aenergy=957.902
+  120.2s retain=0 plug/status/switch:0 src=init apower=273.2 V=234.7 aenergy=957.902
+  180.2s retain=0 plug/status/switch:0 src=init apower=273.2 V=235.2 aenergy=962.253
+  180.2s retain=0 plug/status/switch:0 src=init apower=273.2 V=235.2 aenergy=962.253
+  180.3s retain=0 plug/status/switch:0 src=init apower=250.1 V=235.3 aenergy=962.46
+  180.3s retain=0 plug/status/switch:0 src=init apower=250.1 V=235.3 aenergy=962.46
+  181.3s retain=0 plug/status/switch:0 src=init apower=151.0 V=235.7 aenergy=962.46
+  181.3s retain=0 plug/status/switch:0 src=init apower=151.0 V=235.7 aenergy=962.46
+  182.4s retain=0 plug/status/switch:0 src=init apower=137.5 V=235.6 aenergy=962.46
+  182.4s retain=0 plug/status/switch:0 src=init apower=137.5 V=235.6 aenergy=962.46

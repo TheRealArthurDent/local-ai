@@ -1,0 +1,69 @@
+---
+# Start (or stop) an inference server container for the server-side benchmarks on deepthought.
+#   cd "$ANSIBLE_DIR"   # infrastructure repo, for its inventory and ansible.cfg
+#   $ANSIBLE_PLAYBOOK "$BENCH_DIR"/ansible/serve.yaml --limit deepthought \
+#     -e serve_image=ghcr.io/ggml-org/llama.cpp:server-cuda-b13235 \
+#     -e 'serve_command="-m /models/unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf -ngl 99 -c 8192 \
+#        --host 0.0.0.0 --port 8080"'
+#   ... -e serve_state=absent   to stop and remove it
+# GPU through a CDI device request, models read-only at /models, the API only on 127.0.0.1.
+- name: Inference server for benchmarks
+  hosts: deepthought
+  become: true
+  gather_facts: false
+  vars:
+    serve_state: started
+    serve_name: llm-bench-server
+    serve_image: ghcr.io/ggml-org/llama.cpp:server-cuda-b13235
+    serve_entrypoint: []           # empty: the image's own
+    serve_command: ""
+    serve_port: 8080               # port inside the container
+    serve_host_port: 18080
+    serve_env: {}
+    serve_volumes: []              # extra volumes, e.g. a named volume for Ollama's store
+    serve_models_dir: "{{ lookup('env', 'MODELS_DIR') | default(lookup('env', 'HOME') ~ '/models', true) }}"
+    serve_ready_path: /v1/models
+    serve_ready_headers: {}
+    serve_ulimits: []             # e.g. ["memlock:-1:-1"] for Strata
+    serve_exec: []                 # commands to run in the container after start (e.g. ollama create)
+  tasks:
+    - name: Server container
+      community.docker.docker_container:
+        name: "{{ serve_name }}"
+        image: "{{ serve_image }}"
+        pull: never
+        state: "{{ serve_state }}"
+        detach: true
+        restart_policy: "no"
+        entrypoint: "{{ serve_entrypoint if serve_entrypoint | length > 0 else omit }}"
+        command: "{{ serve_command if serve_command | length > 0 else omit }}"
+        env: "{{ serve_env }}"
+        published_ports:
+          - "127.0.0.1:{{ serve_host_port }}:{{ serve_port }}"
+        volumes: "{{ [serve_models_dir ~ ':/models:ro'] + serve_volumes }}"
+        shm_size: 8g
+        ulimits: "{{ serve_ulimits }}"
+        stop_timeout: 120
+        device_requests:
+          - driver: cdi
+            device_ids: ["nvidia.com/gpu=all"]
+
+    - name: Wait until the API answers (model loaded)
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ serve_host_port }}{{ serve_ready_path }}"
+        headers: "{{ serve_ready_headers }}"
+        status_code: 200
+      register: serve_ready
+      until: serve_ready.status == 200
+      retries: 180
+      delay: 5
+      when: serve_state == "started"
+
+    - name: Commands in the container
+      community.docker.docker_container_exec:
+        container: "{{ serve_name }}"
+        argv: "{{ item }}"
+      loop: "{{ serve_exec }}"
+      register: serve_exec_out
+      when: serve_state == "started"
+      changed_when: true

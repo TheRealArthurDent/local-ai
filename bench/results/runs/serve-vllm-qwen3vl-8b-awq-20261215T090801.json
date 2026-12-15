@@ -1,0 +1,245 @@
+{
+  "epp": "performance",
+  "label": "vllm-qwen3vl-8b-awq",
+  "base": "http://127.0.0.1:18080/v1",
+  "model": "qwen3vl-8b-awq",
+  "time": "2026-12-15T09:07:01+0100",
+  "scenarios": {
+    "ha_voice/cold": {
+      "median_ttft_s": 3.5591769000020577,
+      "median_gen_tps": 52.133941464593256,
+      "median_prompt_tps": 1549.5535181916925,
+      "median_prompt_tokens": 5515,
+      "median_completion_tokens": 15,
+      "runs": [
+        {
+          "ttft_s": 3.5234339340022416,
+          "gen_tps": 53.896512799651155,
+          "prompt_tokens": 5513,
+          "completion_tokens": 11,
+          "total_s": 3.729974811998545,
+          "prompt_tps": 1564.6667720367402,
+          "server_timings": null,
+          "text": "Licht im Wohnzimmer wird ausgeschaltet."
+        },
+        {
+          "ttft_s": 3.5338675620005233,
+          "gen_tps": 51.40664455049664,
+          "prompt_tokens": 5516,
+          "completion_tokens": 18,
+          "total_s": 3.8853640130037093,
+          "prompt_tps": 1560.8960729918783,
+          "server_timings": null,
+          "text": "Im Kinderzimmer von Tim ist es momentan 22,4 Grad Celsius."
+        },
+        {
+          "ttft_s": 3.5591769000020577,
+          "gen_tps": 52.40471237025033,
+          "prompt_tokens": 5513,
+          "completion_tokens": 14,
+          "total_s": 3.8281381470005726,
+          "prompt_tps": 1548.9536358804792,
+          "server_timings": null,
+          "text": "Nein, die Terrassentür ist geöffnet."
+        },
+        {
+          "ttft_s": 3.5597350690004532,
+          "gen_tps": 52.133941464593256,
+          "prompt_tokens": 5516,
+          "completion_tokens": 15,
+          "total_s": 3.8491112110059476,
+          "prompt_tps": 1549.5535181916925,
+          "server_timings": null,
+          "text": "Heizung im Bad wird auf 22 Grad gestellt."
+        },
+        {
+          "ttft_s": 3.559734941998613,
+          "gen_tps": 51.62994610472335,
+          "prompt_tokens": 5515,
+          "completion_tokens": 17,
+          "total_s": 3.8904792299945257,
+          "prompt_tps": 1549.27265368348,
+          "server_timings": null,
+          "text": "Nein, die Waschmaschine läuft nicht. Sie ist aus."
+        }
+      ]
+    },
+    "ha_voice/warm": {
+      "median_ttft_s": 0.08029304399678949,
+      "median_gen_tps": 52.12439059960927,
+      "median_prompt_tps": 68486.63005253453,
+      "median_prompt_tokens": 5499,
+      "median_completion_tokens": 15,
+      "runs": [
+        {
+          "ttft_s": 3.5371026520006126,
+          "gen_tps": 53.849744051105056,
+          "prompt_tokens": 5498,
+          "completion_tokens": 11,
+          "total_s": 3.743605215997377,
+          "prompt_tps": 1554.3795419367568,
+          "server_timings": null,
+          "text": "Licht im Wohnzimmer wird ausgeschaltet."
+        },
+        {
+          "ttft_s": 0.08018191199516878,
+          "gen_tps": 51.40899629899061,
+          "prompt_tokens": 5499,
+          "completion_tokens": 18,
+          "total_s": 0.43162837399722775,
+          "prompt_tps": 68581.55241211176,
+          "server_timings": null,
+          "text": "Im Kinderzimmer von Tim ist es momentan 22,4 Grad Celsius."
+        },
+        {
+          "ttft_s": 0.08029304399678949,
+          "gen_tps": 52.4551277557036,
+          "prompt_tokens": 5499,
+          "completion_tokens": 14,
+          "total_s": 0.34894383599748835,
+          "prompt_tps": 68486.63005253453,
+          "server_timings": null,
+          "text": "Nein, die Terrassentür ist geöffnet."
+        },
+        {
+          "ttft_s": 0.08010554500651779,
+          "gen_tps": 52.12439059960927,
+          "prompt_tokens": 5502,
+          "completion_tokens": 15,
+          "total_s": 0.36948392700287513,
+          "prompt_tps": 68684.38382826469,
+          "server_timings": null,
+          "text": "Heizung im Bad wird auf 22 Grad gestellt."
+        },
+        {
+          "ttft_s": 0.08062134299689205,
+          "gen_tps": 51.76450710628857,
+          "prompt_tokens": 5498,
+          "completion_tokens": 17,
+          "total_s": 0.4105763699990348,
+          "prompt_tps": 68195.34127844965,
+          "server_timings": null,
+          "text": "Nein, die Waschmaschine läuft nicht. Sie ist aus."
+        }
+      ]
+    },
+    "short_question/cold": {
+      "median_ttft_s": 0.06121636299940292,
+      "median_gen_tps": 56.92257767789328,
+      "median_prompt_tps": 963.7945985222196,
+      "median_prompt_tokens": 60,
+      "median_completion_tokens": 255,
+      "runs": [
+        {
+          "ttft_s": 0.07830121400183998,
+          "gen_tps": 57.2695587081351,
+          "prompt_tokens": 65,
+          "completion_tokens": 111,
+          "total_s": 2.0168856930031325,
+          "prompt_tps": 830.1276146047056,
+          "server_timings": null,
+          "text": "Der Himmel erscheint blau, weil die Atmosphäre der Erde das Sonnenlicht in verschiedene Farben zerlegt – ein Prozess, der „Dispersion“ genannt wird. Die blauen Wellen des Lichts werden besonders stark in alle Richtungen gestreut, weil sie kleiner als die Luftmoleküle sind. Dadurch wird das blaue Licht in alle Richtungen verteilt und erreicht unsere Augen von allen Seiten, sodass der Himmel für uns blau erscheint."
+        },
+        {
+          "ttft_s": 0.061033473000861704,
+          "gen_tps": 56.69521996693876,
+          "prompt_tokens": 58,
+          "completion_tokens": 256,
+          "total_s": 4.558829947003687,
+          "prompt_tps": 950.2982076602641,
+          "server_timings": null,
+          "text": "Der Unterschied zwischen **Wetter** und **Klima** liegt in der **Zeitspanne** und der **Beobachtung**:\n\n### 🌦️ Wetter:\n- Bezieht sich auf **kurzfristige** atmosphärische Zustände.\n- Kann sich **stündlich, täglich oder wöchentlich** ändern.\n- Beispiele: Heute regnet es, morgen ist es sonnig, oder es gibt einen Sturm.\n\n### 🌍 Klima:\n- Beschreibt das **langfristige** Wetterverhalten an einem bestimmten Ort.\n- Wird über **mindestens 30 Jahre** gemittelt und analysiert.\n- Beispiele: Die Region ist im Durchschnitt warm und trocken, oder es gibt viele Regenmonate im Herbst.\n\n### 📊 Vergleich:\n| Merkmal       | Wetter                  | Klima                     |\n|---------------|-------------------------|---------------------------|\n| Zeitraum      | Kurzfristig (Stunden bis Tage) | Langfristig (Jahre bis Jahrhunderte) |\n| Vorhersagbarkeit | Kur"
+        },
+        {
+          "ttft_s": 0.0467145980001078,
+          "gen_tps": 57.248759168761275,
+          "prompt_tokens": 61,
+          "completion_tokens": 115,
+          "total_s": 2.0557965510015492,
+          "prompt_tps": 1305.801668246385,
+          "server_timings": null,
+          "text": "Eine Wärmepumpe nutzt mechanische Energie, um Wärme von einem kälteren in ein wärmeres Umfeld zu transportieren – ähnlich wie ein Kühlschrank, nur umgekehrt. Sie zieht Wärme aus der Umgebung (z. B. Luft, Boden oder Wasser) und komprimiert sie, um sie in Heizung oder Warmwasser zu geben. Dadurch wird Wärme effizient genutzt, ohne sie direkt zu erzeugen."
+        },
+        {
+          "ttft_s": 0.06121636299940292,
+          "gen_tps": 56.92257767789328,
+          "prompt_tokens": 59,
+          "completion_tokens": 255,
+          "total_s": 4.541284790997452,
+          "prompt_tps": 963.7945985222196,
+          "server_timings": null,
+          "text": "Gerne! Hier sind drei praktische Tipps, um im Winter Heizkosten zu sparen:\n\n1. **Draußen dicht schließen**: Stelle sicher, dass Fenster, Türen und Jalousien gut verschlossen sind. Verwende Isolierfolie oder Dichtungsband, um Lüftungs- oder Wärmeverluste an Fenstern zu reduzieren.\n\n2. **Temperatur reduzieren**: Die Heizung auf 19–20 °C einstellen, besonders in den Nächten oder wenn das Haus unbesetzt ist. Jeder Gradunterschied kann die Heizkosten erheblich senken.\n\n3. **Wärme im Haus halten**: Nutze warme Kleidung, Decken und Schuhe, um sich warm zu halten – das reduziert den Bedarf an Heizung. Außerdem schließe Fenster, wenn du draußen bist, und lass die Heizung nicht unnötig lange laufen, wenn du das Haus verlässt.\n\nMit diesen Maßnahmen kannst du nicht nur Geld sparen, sondern auch Energie und CO₂ einsparen!"
+        },
+        {
+          "ttft_s": 0.06121714100299869,
+          "gen_tps": 56.69090173743839,
+          "prompt_tokens": 60,
+          "completion_tokens": 256,
+          "total_s": 4.55940723400272,
+          "prompt_tps": 980.1176437994864,
+          "server_timings": null,
+          "text": "Ein **Schaltjahr** ist ein Jahr, das **einen zusätzlichen Tag** (den 29. Februar) hat, sodass es **366 Tage** statt normalerweise 365 Tage umfasst. Schaltjahre treten **jeweils alle vier Jahre** auf – also in den Jahren, die durch 4 teilbar sind (z. B. 2004, 2008, 2012, 2016, 2020, 2024, 2028, 2032, ...).\n\n---\n\n### 🌍 Warum gibt es Schaltjahre?\n\nWeil das **tropische Jahr** (das Zeitintervall, in dem die Erde einmal um die Sonne dreht) **nicht genau 365 Tage** beträgt, sondern etwa **365,2422 Tage**. Ohne Schaltjahre würde die Kalenderzeit im Laufe der Jahre immer mehr von der tatsächlichen Jahreszeit abweichen – das heißt, die Jahreszeiten würden sich langsam verschieben.\n\nWenn man jed"
+        }
+      ]
+    },
+    "short_question/warm": {
+      "median_ttft_s": 0.04633641499822261,
+      "median_gen_tps": 56.70418829429111,
+      "median_prompt_tps": 1057.4836228024883,
+      "median_prompt_tokens": 44,
+      "median_completion_tokens": 256,
+      "runs": [
+        {
+          "ttft_s": 0.04633641499822261,
+          "gen_tps": 57.29210168030567,
+          "prompt_tokens": 49,
+          "completion_tokens": 106,
+          "total_s": 1.8967619859977276,
+          "prompt_tps": 1057.4836228024883,
+          "server_timings": null,
+          "text": "Der Himmel erscheint blau, weil die Atmosphäre das Sonnenlicht in verschiedene Farben zerlegt – ein Prozess, der „Dispersion“ genannt wird. Die blauen Wellen des Lichts werden besonders stark in alle Richtungen gestreut, weil sie kleiner als die Luftmoleküle sind. Dadurch wird das blaue Licht in alle Richtungen verteilt und erreicht unsere Augen von allen Seiten, sodass der Himmel blau erscheint."
+        },
+        {
+          "ttft_s": 0.05237894400488585,
+          "gen_tps": 56.70418829429111,
+          "prompt_tokens": 42,
+          "completion_tokens": 256,
+          "total_s": 4.549466017000668,
+          "prompt_tps": 801.8489260891224,
+          "server_timings": null,
+          "text": "Der Unterschied zwischen **Wetter** und **Klima** liegt in der **Zeitspanne**, der **Beobachtung** und der **Veränderung**:\n\n### 🌦️ Wetter:\n- Bezieht sich auf **kurzfristige** atmosphärische Zustände.\n- Kann **stündlich, tägliche oder wöchentliche** Veränderungen zeigen.\n- Beispiele: Heute regnet es, morgen ist es sonnig, oder es gibt einen Sturm.\n- Wetter ist **unvorhersehbar** und **fluktuierend**.\n\n### 🌍 Klima:\n- Beschreibt das **durchschnittliche Wetter** über **lange Zeiträume** – meist **30 Jahre oder länger**.\n- Gibt Auskunft über **typische Wetterbedingungen** in einem bestimmten Gebiet.\n- Beispiele: „Die Alpen haben ein kühles, nasses Klima.“ oder „Die Sahara ist heiß und trocken.“\n- Klima ist **stabil** und **langfristig** – es kann sich jedoch durch glob"
+        },
+        {
+          "ttft_s": 0.037791242997627705,
+          "gen_tps": 57.21668168574848,
+          "prompt_tokens": 44,
+          "completion_tokens": 122,
+          "total_s": 2.170295718999114,
+          "prompt_tps": 1164.2908914840943,
+          "server_timings": null,
+          "text": "Eine Wärmepumpe nutzt mechanische Energie, um Wärme von einem kälteren in ein wärmeres Umfeld zu transportieren – ähnlich wie ein Kühlschrank, nur umgekehrt. Sie zieht Wärme aus der Umgebung (z. B. Luft, Boden oder Wasser) und komprimiert sie, um sie in Heizung, Wasser oder Raumluft abzugeben. Dadurch wird Wärme effizient genutzt, oft mit geringem Energieverbrauch."
+        },
+        {
+          "ttft_s": 0.052602963005483616,
+          "gen_tps": 56.70117042513574,
+          "prompt_tokens": 46,
+          "completion_tokens": 256,
+          "total_s": 4.5499159160026466,
+          "prompt_tps": 874.4754548371109,
+          "server_timings": null,
+          "text": "Gerne! Hier sind drei praktische Tipps, um im Winter Heizkosten zu sparen:\n\n1. **Dicht schließen – Lüften mit Vorsicht**: Lüften Sie nur kurz und gezielt, z. B. 5–10 Minuten pro Raum, und schließen Sie danach alle Fenster und Türen wieder. Dauerhaft geöffnete Fenster lassen die warme Luft entweichen.\n\n2. **Heizkörper nicht verstellen**: Stellen Sie Heizkörper nicht ab, sondern richten Sie sie so aus, dass sie Wärme nach oben abgeben – z. B. durch einen Heizkörper-Reflektor oder durch Platzierung von Möbeln nicht davor. Achten Sie darauf, dass keine Möbel oder Vorhänge die Wärme abdämmen.\n\n3. **Wärmedämmung verbessern**: Stellen Sie sicher, dass Fenster und Türen gut verschlossen sind. Verwenden Sie z. B. Dichtungsstreifen oder Fensterfolien, um Wärmeverluste zu minimieren. Isolieren Sie auch die Heizungsro"
+        },
+        {
+          "ttft_s": 0.03798102000291692,
+          "gen_tps": 56.69133054495744,
+          "prompt_tokens": 43,
+          "completion_tokens": 256,
+          "total_s": 4.536096989002544,
+          "prompt_tps": 1132.1444236278442,
+          "server_timings": null,
+          "text": "Ein **Schaltjahr** ist ein Jahr, das **eine zusätzliche Woche** im Kalender hat – also **366 Tage** statt normalerweise 365. Es tritt alle **vier Jahre** auf, **wenn das Jahr durch 4 teilbar ist** (z. B. 2004, 2008, 2020, 2024). Allerdings gibt es eine Ausnahme: **Jahre, die durch 100 teilbar sind, sind keine Schaltjahre**, **außer sie sind auch durch 400 teilbar** (z. B. 2000 war ein Schaltjahr, 1900 war es nicht).\n\n---\n\n### 🌍 Warum gibt es Schaltjahre?\n\nDie Erde benötigt **365 Tage, 5 Stunden, 48 Minuten und 46 Sekunden** für einen Umlauf um die Sonne – das sogenannte **Tagesjahr** (auch *Siderischer Jahreszeit* genannt). Der Kalender, den wir heute nutzen (der **griechisch-r"
+        }
+      ]
+    }
+  }
+}

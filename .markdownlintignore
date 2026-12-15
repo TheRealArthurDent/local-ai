@@ -1,0 +1,6 @@
+# Generated output (model answers, score tables), not hand-written docs
+bench/quality/blind/
+bench/quality/*.md
+bench/paperless/results/
+bench/results/*.md
+bench/results/inventory/

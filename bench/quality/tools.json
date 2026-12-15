@@ -1,0 +1,19 @@
+[
+ {"type": "function", "function": {"name": "HassTurnOn", "description": "Schaltet ein Gerät oder alle Geräte eines Bereichs ein.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}, "domain": {"type": "array", "items": {"type": "string"}}}}}},
+ {"type": "function", "function": {"name": "HassTurnOff", "description": "Schaltet ein Gerät oder alle Geräte eines Bereichs aus.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}, "domain": {"type": "array", "items": {"type": "string"}}}}}},
+ {"type": "function", "function": {"name": "HassLightSet", "description": "Setzt Helligkeit (0-100) oder Farbe eines Lichts.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}, "brightness": {"type": "integer"}, "color": {"type": "string"}}}}},
+ {"type": "function", "function": {"name": "HassClimateSetTemperature", "description": "Setzt die Zieltemperatur eines Thermostats.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}, "temperature": {"type": "number"}}, "required": ["temperature"]}}},
+ {"type": "function", "function": {"name": "HassSetPosition", "description": "Setzt die Position (0 = zu, 100 = offen) eines Rollladens oder einer Markise.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}, "position": {"type": "integer"}}, "required": ["position"]}}},
+ {"type": "function", "function": {"name": "HassListAddItem", "description": "Fügt einen Eintrag zu einer Liste hinzu.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "item": {"type": "string"}}, "required": ["name", "item"]}}},
+ {"type": "function", "function": {"name": "HassStartTimer", "description": "Startet einen Timer.",
+  "parameters": {"type": "object", "properties": {"hours": {"type": "integer"}, "minutes": {"type": "integer"}, "seconds": {"type": "integer"}, "name": {"type": "string"}}}}},
+ {"type": "function", "function": {"name": "HassLock", "description": "Schließt ein Schloss ab.",
+  "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "area": {"type": "string"}}}}},
+ {"type": "function", "function": {"name": "GetLiveContext", "description": "Liefert die aktuellen Zustände aller Geräte.", "parameters": {"type": "object", "properties": {}}}}
+]

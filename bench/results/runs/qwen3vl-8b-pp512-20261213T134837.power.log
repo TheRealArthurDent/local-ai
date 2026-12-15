@@ -1,0 +1,23 @@
+    0.0s retain=1 plug/online true
+    0.8s retain=0 plug/status/switch:0 src=init apower=78.6 V=237.4 aenergy=1037.67
+    0.8s retain=0 plug/status/switch:0 src=init apower=78.6 V=237.4 aenergy=1037.67
+    1.8s retain=0 plug/status/switch:0 src=init apower=107.7 V=237.2 aenergy=1037.67
+    1.8s retain=0 plug/status/switch:0 src=init apower=107.7 V=237.2 aenergy=1037.67
+    2.8s retain=0 plug/status/switch:0 src=init apower=131.5 V=237.1 aenergy=1037.67
+    2.8s retain=0 plug/status/switch:0 src=init apower=131.5 V=237.1 aenergy=1037.67
+    3.9s retain=0 plug/status/switch:0 src=init apower=240.0 V=236.7 aenergy=1037.877
+    3.9s retain=0 plug/status/switch:0 src=init apower=240.0 V=236.7 aenergy=1037.877
+    4.9s retain=0 plug/status/switch:0 src=init apower=272.7 V=236.4 aenergy=1037.877
+    4.9s retain=0 plug/status/switch:0 src=init apower=272.7 V=236.4 aenergy=1037.877
+   13.4s retain=0 plug/status/sys {"mac":"0892725D18B0","restart_required":false,"time":"13:48","unixtime":1797166130,"last_sync_ts":1797166130,"uptime":1
+   13.4s retain=0 plug/status/sys {"mac":"0892725D18B0","restart_required":false,"time":"13:48","unixtime":1797166130,"last_sync_ts":1797166130,"uptime":1
+   23.1s retain=0 plug/status/switch:0 src=init apower=273.5 V=236.4 aenergy=1039.327
+   23.1s retain=0 plug/status/switch:0 src=init apower=273.5 V=236.4 aenergy=1039.327
+   83.0s retain=0 plug/status/switch:0 src=init apower=274.1 V=236.4 aenergy=1043.678
+   83.1s retain=0 plug/status/switch:0 src=init apower=274.9 V=236.3 aenergy=1043.885
+  143.0s retain=0 plug/status/switch:0 src=init apower=274.4 V=236.5 aenergy=1048.443
+  143.1s retain=0 plug/status/switch:0 src=init apower=274.4 V=236.5 aenergy=1048.443
+  187.9s retain=0 plug/status/switch:0 src=init apower=153.7 V=237.4 aenergy=1051.758
+  187.9s retain=0 plug/status/switch:0 src=init apower=153.7 V=237.4 aenergy=1051.758
+  188.9s retain=0 plug/status/switch:0 src=init apower=107.0 V=237.7 aenergy=1051.758
+  188.9s retain=0 plug/status/switch:0 src=init apower=107.0 V=237.7 aenergy=1051.758

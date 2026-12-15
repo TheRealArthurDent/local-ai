@@ -1,0 +1,34 @@
+{
+  "args": "-ngl 99 -p 0 -n 128 -r 90",
+  "command": "/app/llama-bench -m /models/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf -o json -ngl 99 -p 0 -n 128 -r 90",
+  "image": "ghcr.io/ggml-org/llama.cpp:full-cuda-b13235",
+  "model": "Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+  "output": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11908 MiB):\n  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes, VRAM: 11908 MiB\nload_backend: loaded CUDA backend from /app/libggml-cuda.so\nload_backend: loaded CPU backend from /app/libggml-cpu-haswell.so\n[\n  {\n    \"build_commit\": \"6790357d4\",\n    \"build_number\": 13235,\n    \"cpu_info\": \"AMD Ryzen 7 5700X 8-Core Processor\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 3060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"/models/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf\",\n    \"model_type\": \"qwen3vl 8B Q4_K - Medium\",\n    \"model_size\": 5021827072,\n    \"model_n_params\": 8190735360,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 8,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 0,\n    \"n_gen\": 128,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-13T12:51:49Z\",\n    \"avg_ns\": 2012554840,\n    \"stddev_ns\": 1615655,\n    \"avg_ts\": 63.600792,\n    \"stddev_ts\": 0.051097,\n    \"samples_ns\": [ 2008180394, 2008094121, 2008287801, 2008612522, 2008865524, 2009002454, 2008966695, 2009764451, 2009777912, 2010460959, 2010512712, 2010859006, 2010818988, 2010923752, 2010900727, 2010848979, 2010978435, 2011006041, 2011036166, 2011200623, 2011250190, 2011213056, 2012105520, 2012397789, 2012108616, 2012107624, 2012169182, 2012096682, 2012867487, 2012127622, 2012287083, 2012628047, 2012588907, 2012755630, 2012829024, 2012941307, 2012650658, 2013149524, 2012998238, 2013181993, 2013146608, 2013152842, 2013043508, 2013082844, 2013204230, 2013001076, 2013125974, 2013247381, 2013207550, 2013118457, 2013676019, 2013314877, 2013380807, 2013341386, 2013676069, 2013572268, 2013512550, 2013080678, 2013291172, 2013623496, 2013620948, 2013298559, 2013643295, 2013672269, 2013777593, 2013841558, 2013494352, 2013870828, 2013590633, 2013382198, 2013920357, 2014022693, 2013738171, 2013468576, 2013897035, 2014141205, 2014027814, 2013841201, 2013915091, 2014109181, 2014331271, 2014199262, 2014222033, 2014144943, 2014090994, 2013872486, 2014035568, 2014131161, 2014159613, 2014122507 ],\n    \"samples_ts\": [ 63.7393, 63.742, 63.7359, 63.7256, 63.7176, 63.7132, 63.7143, 63.6891, 63.6886, 63.667, 63.6654, 63.6544, 63.6557, 63.6523, 63.6531, 63.6547, 63.6506, 63.6497, 63.6488, 63.6436, 63.642, 63.6432, 63.615, 63.6057, 63.6149, 63.6149, 63.6129, 63.6152, 63.5909, 63.6143, 63.6092, 63.5984, 63.5997, 63.5944, 63.5921, 63.5885, 63.5977, 63.582, 63.5867, 63.5809, 63.5821, 63.5819, 63.5853, 63.5841, 63.5802, 63.5867, 63.5827, 63.5789, 63.5801, 63.5829, 63.5653, 63.5767, 63.5747, 63.5759, 63.5653, 63.5686, 63.5705, 63.5841, 63.5775, 63.567, 63.5671, 63.5773, 63.5664, 63.5655, 63.5621, 63.5601, 63.5711, 63.5592, 63.568, 63.5746, 63.5576, 63.5544, 63.5634, 63.5719, 63.5584, 63.5507, 63.5542, 63.5601, 63.5578, 63.5517, 63.5447, 63.5488, 63.5481, 63.5505, 63.5522, 63.5591, 63.554, 63.551, 63.5501, 63.5512 ]\n  }\n]\n",
+  "summary": {
+    "rc": 0,
+    "duration_s": 184,
+    "results": [
+      {
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 63.600792,
+        "stddev_ts": 0.051097,
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "tensor_buft_overrides": "none",
+        "build_number": 13235,
+        "build_commit": "6790357d4",
+        "gpu_info": "NVIDIA GeForce RTX 3060",
+        "model_type": "qwen3vl 8B Q4_K - Medium",
+        "model_size": 5021827072
+      }
+    ],
+    "vram_peak_mib": 4749.0,
+    "gpu_power_w_mean_busy": 167.9,
+    "wall_power_w_samples": 12,
+    "wall_power_w_timeweighted": 271.5,
+    "wall_power_w_max": 273.7,
+    "wall_power_w_from_energy": 273.2,
+    "wall_power_w_mean": 226.5
+  }
+}

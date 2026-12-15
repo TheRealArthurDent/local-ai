@@ -1,0 +1,18 @@
+{
+  "ha_voice": {
+    "system_file": "ha_assist_system_de.txt",
+    "users": ["Mach bitte das Licht im Wohnzimmer aus.", "Wie warm ist es gerade im Kinderzimmer von Tim?",
+              "Ist die Terrassentür abgeschlossen?", "Stell die Heizung im Bad auf 22 Grad.",
+              "Läuft die Waschmaschine noch?"],
+    "max_tokens": 128
+  },
+  "short_question": {
+    "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch.",
+    "users": ["Warum ist der Himmel blau? Erkläre es in einem kurzen Absatz.",
+              "Was ist der Unterschied zwischen Wetter und Klima?",
+              "Wie funktioniert eine Wärmepumpe? Kurz bitte.",
+              "Nenne drei Tipps, um im Winter Heizkosten zu sparen.",
+              "Was ist ein Schaltjahr und warum gibt es das?"],
+    "max_tokens": 256
+  }
+}

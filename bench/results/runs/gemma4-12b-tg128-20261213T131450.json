@@ -1,0 +1,34 @@
+{
+  "args": "-ngl 99 -p 0 -n 128 -r 60",
+  "command": "/app/llama-bench -m /models/unsloth/gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf -o json -ngl 99 -p 0 -n 128 -r 60",
+  "image": "ghcr.io/ggml-org/llama.cpp:full-cuda-b13235",
+  "model": "unsloth/gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf",
+  "output": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11908 MiB):\n  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes, VRAM: 11908 MiB\nload_backend: loaded CUDA backend from /app/libggml-cuda.so\nload_backend: loaded CPU backend from /app/libggml-cpu-haswell.so\n[\n  {\n    \"build_commit\": \"6790357d4\",\n    \"build_number\": 13235,\n    \"cpu_info\": \"AMD Ryzen 7 5700X 8-Core Processor\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 3060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"/models/unsloth/gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf\",\n    \"model_type\": \"gemma4 12B Q4_K - Medium\",\n    \"model_size\": 7106035904,\n    \"model_n_params\": 11907350576,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 8,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 0,\n    \"n_gen\": 128,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-13T12:14:53Z\",\n    \"avg_ns\": 3151756686,\n    \"stddev_ns\": 3858843,\n    \"avg_ts\": 40.612332,\n    \"stddev_ts\": 0.049838,\n    \"samples_ns\": [ 3140774431, 3140412363, 3140247252, 3141522598, 3142628514, 3143602510, 3145084210, 3148460198, 3149611315, 3149620766, 3150454639, 3151225736, 3151199331, 3150711836, 3151084244, 3152655239, 3152994969, 3152584235, 3152367580, 3151704786, 3152282606, 3152272789, 3152995607, 3152154379, 3152206763, 3152036324, 3152375305, 3152381043, 3153208035, 3153331182, 3152642628, 3153894851, 3154586880, 3154357849, 3153563251, 3153557718, 3154010104, 3154169007, 3153932270, 3153855103, 3154005629, 3153261857, 3153380527, 3153656472, 3153954068, 3154000271, 3153853810, 3154091231, 3154301834, 3154116574, 3154118142, 3154366707, 3154290838, 3154443255, 3154311510, 3154717634, 3154600188, 3154611933, 3154057849, 3154500414 ],\n    \"samples_ts\": [ 40.7543, 40.759, 40.7611, 40.7446, 40.7302, 40.7176, 40.6984, 40.6548, 40.6399, 40.6398, 40.6291, 40.6191, 40.6195, 40.6257, 40.6209, 40.6007, 40.5963, 40.6016, 40.6044, 40.6129, 40.6055, 40.6056, 40.5963, 40.6071, 40.6065, 40.6087, 40.6043, 40.6042, 40.5936, 40.592, 40.6009, 40.5847, 40.5758, 40.5788, 40.589, 40.5891, 40.5833, 40.5812, 40.5843, 40.5853, 40.5833, 40.5929, 40.5914, 40.5878, 40.584, 40.5834, 40.5853, 40.5822, 40.5795, 40.5819, 40.5819, 40.5787, 40.5796, 40.5777, 40.5794, 40.5742, 40.5757, 40.5755, 40.5826, 40.5769 ]\n  }\n]\n",
+  "summary": {
+    "rc": 0,
+    "duration_s": 194,
+    "results": [
+      {
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 40.612332,
+        "stddev_ts": 0.049838,
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "tensor_buft_overrides": "none",
+        "build_number": 13235,
+        "build_commit": "6790357d4",
+        "gpu_info": "NVIDIA GeForce RTX 3060",
+        "model_type": "gemma4 12B Q4_K - Medium",
+        "model_size": 7106035904
+      }
+    ],
+    "vram_peak_mib": 7147.0,
+    "gpu_power_w_mean_busy": 167.4,
+    "wall_power_w_samples": 12,
+    "wall_power_w_timeweighted": 271.2,
+    "wall_power_w_max": 274.4,
+    "wall_power_w_from_energy": 271.5,
+    "wall_power_w_mean": 219.4
+  }
+}

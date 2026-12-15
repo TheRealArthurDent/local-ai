@@ -1,0 +1,14 @@
+Testbank Kessel eG (fiktiv)
+Kontozusatz Nr. 11/2026
+Kontoinhaber: Jona Brandt
+IBAN: DE90 6804 5878 6233 3780 19
+
+Datum Buchungstext Betrag
+01.11.2026 Alter Kontostand 1.523,40 €
+01.11.2026 Miete Möveme Hausverwaltung -890,00 €
+03.11.2026  Zahlung Muster GmbH 2.754,12 €
+05.11.2026 Stadtwerke Abschlag Strom -92,00 €
+12.11.2026 Kartenzahlung Frischmarkt -63,48 €
+20.11.2026 Rundfunkbeitrag -55,08 €
+28.11.2026 Musterversicherung Hausrat -148,20 €
+30.11.2026 Neuer Kontostand 3.028,76 €
