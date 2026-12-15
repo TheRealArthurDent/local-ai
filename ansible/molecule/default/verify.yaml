@@ -1,0 +1,81 @@
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: false
+  vars:
+    repo_dir: "{{ lookup('ansible.builtin.env', 'MOLECULE_PROJECT_DIRECTORY') }}/.."
+    role_defaults: >-
+      {{ lookup('ansible.builtin.file', repo_dir ~ '/ansible/roles/ollama/defaults/main.yaml') | from_yaml }}
+  tasks:
+    - name: Stat the compose file
+      ansible.builtin.stat:
+        path: /etc/docker/ollama/compose/docker-compose.yaml
+        checksum_algorithm: sha1
+      register: compose_file
+
+    - name: Check the compose file is a copy of the repo's
+      ansible.builtin.assert:
+        that:
+          - compose_file.stat.exists
+          - compose_file.stat.pw_name == 'root'
+          - compose_file.stat.mode == '0644'
+          - >-
+            compose_file.stat.checksum
+            == lookup('ansible.builtin.file', repo_dir ~ '/ollama/docker-compose.yaml', rstrip=false) | hash('sha1')
+        fail_msg: The deployed compose file is missing or differs from ollama/docker-compose.yaml
+
+    - name: Stat the directories the compose file mounts
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /var/lib/local-ai/models
+        - /etc/docker/ollama/modelfiles
+      register: mounted_dirs
+
+    - name: Check the mounted directories exist and belong to root
+      ansible.builtin.assert:
+        that:
+          - item.stat.isdir
+          - item.stat.pw_name == 'root'
+          - item.stat.mode == '0755'
+        fail_msg: "{{ item.item }} is missing or has the wrong owner or mode"
+      loop: "{{ mounted_dirs.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Stat the directory of each model file
+      ansible.builtin.stat:
+        path: "/var/lib/local-ai/models/{{ item.repo }}/{{ item.path | dirname }}"
+      loop: "{{ role_defaults.ollama_models | map(attribute='files') | flatten }}"
+      loop_control:
+        label: "{{ item.path }}"
+      register: model_dirs
+
+    - name: Check the directories of the model files exist
+      ansible.builtin.assert:
+        that: item.stat.isdir
+        fail_msg: "{{ item.stat.path | default(item.item.path) }} is missing"
+      loop: "{{ model_dirs.results }}"
+      loop_control:
+        label: "{{ item.item.path }}"
+
+    - name: Read the Modelfile of each model
+      ansible.builtin.slurp:
+        src: "/etc/docker/ollama/modelfiles/{{ item.name }}.Modelfile"
+      loop: "{{ role_defaults.ollama_models }}"
+      loop_control:
+        label: "{{ item.name }}"
+      register: modelfiles
+
+    - name: Check each Modelfile holds the role's content and points into /models
+      vars:
+        content: "{{ item.content | b64decode }}"
+      ansible.builtin.assert:
+        that:
+          - content | trim == item.item.modelfile | trim
+          - content is search('(?m)^FROM /models/')
+          - content is search('(?m)^PARAMETER num_batch 2048$')
+        fail_msg: "The Modelfile of {{ item.item.name }} differs from the role's"
+      loop: "{{ modelfiles.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"

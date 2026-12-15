@@ -1,0 +1,8 @@
+# Deploys the local LLM stack. infrastructure's bootstrap.yaml must have run on the host.
+# ansible-playbook deploy.yaml --check --diff
+- name: Deploy the local LLM stack
+  hosts: all
+  become: true
+  gather_facts: false
+  roles:
+    - ollama

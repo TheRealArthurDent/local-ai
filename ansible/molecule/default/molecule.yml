@@ -1,0 +1,42 @@
+# Container-based test of the ollama role, without a Docker daemon or GPU (containers run on deepthought).
+# Run from ansible/: molecule test
+dependency:
+  name: galaxy
+  options:
+    requirements-file: ${MOLECULE_PROJECT_DIRECTORY}/requirements.yaml
+
+driver:
+  name: docker
+
+platforms:
+  - name: deepthought-trixie
+    image: debian:trixie
+    dockerfile: Dockerfile.j2
+    pre_build_image: false
+    command: sleep infinity
+
+provisioner:
+  name: ansible
+  # Molecule defaults to *.yml; this repo uses .yaml (molecule.yml itself is a fixed name).
+  playbooks:
+    prepare: prepare.yaml
+    converge: converge.yaml
+    verify: verify.yaml
+  env:
+    # ansible-lint doesn't see this; it finds the roles through the roles symlink next to converge.yaml.
+    ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/roles
+    # JUnit XML per playbook run (create, converge, idempotence, verify, ...) in <repo>/test-results/molecule
+    ANSIBLE_CALLBACKS_ENABLED: ansible.builtin.junit
+    JUNIT_OUTPUT_DIR: ${MOLECULE_PROJECT_DIRECTORY}/../test-results/molecule
+    JUNIT_TASK_CLASS: "true"
+    JUNIT_HIDE_TASK_ARGUMENTS: "true"
+    ANSIBLE_DIFF_ALWAYS: "true"
+  inventory:
+    host_vars:
+      deepthought-trixie:
+        # Connect as the unprivileged deploy user, like on the real host.
+        ansible_user: marvin
+        ansible_become: true
+
+verifier:
+  name: ansible

@@ -1,0 +1,10 @@
+# Approximates a fresh Debian 13 netinst with the deploy user marvin.
+FROM {{ item.image }}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 sudo ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --shell /bin/bash marvin \
+ && echo 'marvin ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/bootstrap \
+ && chmod 0440 /etc/sudoers.d/bootstrap

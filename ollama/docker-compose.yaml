@@ -1,0 +1,32 @@
+# Ollama with the GPU, for Home Assistant (voice) and Paperless (OCR, classification). Deployed by the ollama role,
+# which downloads the model files and creates the models from its Modelfiles (ansible/roles/ollama).
+services:
+  ollama:
+    container_name: ollama
+    # Pinned by tag and digest, updated by Renovate
+    image: ollama/ollama:0.40.22@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    # The GPU through CDI (infrastructure's nvidia_gpu role)
+    devices:
+      - nvidia.com/gpu=all
+    environment:
+      # Keep the model loaded: loading takes seconds, and voice requests must not wait for it.
+      OLLAMA_KEEP_ALIVE: "-1"
+      # One model fills the 12 GB of VRAM.
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+      # GGUF files and Modelfiles, written by the role; `ollama create` copies the model into the volume.
+      - /var/lib/local-ai/models:/models:ro
+      - /etc/docker/ollama/modelfiles:/modelfiles:ro
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  ollama:

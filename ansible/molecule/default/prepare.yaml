@@ -1,0 +1,8 @@
+# Nothing to prepare: the role needs only Docker on the host, which Molecule doesn't run (ollama_manage_containers).
+- name: Prepare
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait for the container
+      ansible.builtin.wait_for_connection:
+        timeout: 30

@@ -1,0 +1,109 @@
+---
+# Deploys Ollama with its models. Needs infrastructure's bootstrap on the host first: Docker and the GPU through CDI
+# (nvidia_gpu role).
+
+- name: Ensure the directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - {path: "{{ ollama_dir }}", mode: '0755'}
+    - {path: "{{ ollama_compose_dir }}", mode: '0750'}
+    - {path: "{{ ollama_modelfiles_dir }}", mode: '0755'}
+    - {path: "{{ ollama_models_dir }}", mode: '0755'}
+
+- name: Ensure the directories of the model files exist
+  ansible.builtin.file:
+    path: "{{ (ollama_models_dir ~ '/' ~ item.repo ~ '/' ~ (item.path | dirname)) | regex_replace('/$', '') }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop: "{{ ollama_models | map(attribute='files') | flatten }}"
+  loop_control:
+    label: "{{ item.repo }}/{{ item.path | dirname }}"
+
+# get_url skips a file whose checksum already matches, so a second run downloads nothing.
+- name: Ensure the model files are downloaded
+  ansible.builtin.get_url:
+    url: "{{ ollama_download_base_url }}/{{ item.repo }}/resolve/{{ item.revision }}/{{ item.path }}"
+    dest: "{{ ollama_models_dir }}/{{ item.repo }}/{{ item.path }}"
+    checksum: "sha256:{{ item.sha256 }}"
+    owner: root
+    group: root
+    mode: '0644'
+    timeout: "{{ ollama_download_timeout }}"
+  loop: "{{ ollama_models | map(attribute='files') | flatten }}"
+  loop_control:
+    label: "{{ item.repo }}/{{ item.path }}"
+  when: ollama_download_models | bool
+
+- name: Ensure the Modelfiles are present
+  ansible.builtin.copy:
+    content: "{{ item.modelfile }}"
+    dest: "{{ ollama_modelfiles_dir }}/{{ item.name }}.Modelfile"
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ ollama_models }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: ollama_modelfiles
+
+- name: Ensure the compose file is present
+  ansible.builtin.copy:
+    src: "{{ ollama_repo_dir }}/ollama/docker-compose.yaml"
+    dest: "{{ ollama_compose_dir }}/docker-compose.yaml"
+    owner: root
+    group: root
+    mode: '0644'
+  register: ollama_compose_file
+
+- name: Run the stack and create the models
+  when: ollama_manage_containers | bool
+  block:
+    # requests for the community.docker modules, yaml for docker_compose_v2
+    - name: Ensure Python libraries for the Docker modules are installed
+      ansible.builtin.apt:
+        name:
+          - python3-requests
+          - python3-yaml
+        state: present
+
+    # The image is pinned (Renovate), so the pull policy "missing" pulls exactly when the version changes.
+    - name: Ensure the stack is up
+      community.docker.docker_compose_v2:
+        project_src: "{{ ollama_compose_dir }}"
+        project_name: "{{ ollama_project_name }}"
+        state: present
+        pull: policy
+        # Fail instead of reporting changed when the container crash-loops or stays unhealthy.
+        wait: true
+        wait_timeout: "{{ ollama_wait_timeout }}"
+      # check mode doesn't write the compose file, so Compose would compare against the old one or none.
+      when: not (ansible_check_mode and ollama_compose_file is changed)
+
+    - name: List the models Ollama has
+      community.docker.docker_container_exec:
+        container: "{{ ollama_container_name }}"
+        argv: [ollama, list]
+      register: ollama_list
+      changed_when: false
+      check_mode: false
+      when: not (ansible_check_mode and ollama_compose_file is changed)
+
+    # `ollama create` copies the model into the volume, so it only runs for a new model or a changed Modelfile.
+    - name: Ensure the models are created from their Modelfiles
+      community.docker.docker_container_exec:
+        container: "{{ ollama_container_name }}"
+        argv: [ollama, create, "{{ item.item.name }}", -f, "/modelfiles/{{ item.item.name }}.Modelfile"]
+      loop: "{{ ollama_modelfiles.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+      when:
+        - ollama_list is not skipped
+        - item is changed or (ollama_list.stdout_lines | map('split') | map('first')
+          | select('match', item.item.name ~ '(:latest)?$') | list | length == 0)
