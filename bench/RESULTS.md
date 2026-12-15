@@ -9,7 +9,7 @@ thinking off. Details in [Recommendation](#recommendation).
 ## Hardware and software
 
 | | |
-|---|---|
+| --- | --- |
 | Host | PC, Debian 13, AMD Ryzen 7 5700X (8C/16T), 32 GB RAM, NVMe SSD |
 | GPU | NVIDIA GeForce RTX 3060 12 GB (sm_86), driver 620.70.10, CUDA 13.5, power limit 170 W (default) |
 | Containers | Docker 29.10.2, GPU via CDI (`nvidia.com/gpu=all`), started through Ansible (`ansible/`) |
@@ -17,7 +17,7 @@ thinking off. Details in [Recommendation](#recommendation).
 | Wall power | Shelly plug, read over MQTT during each run (time-weighted mean of the reported values) |
 
 | Runtime | Image | Digest |
-|---|---|---|
+| --- | --- | --- |
 | llama.cpp b13235 (commit 6790357d4) | `ghcr.io/ggml-org/llama.cpp:full-cuda-b13235`, `:server-cuda-b13235` | `sha256:bd9c82dc…`, `sha256:e36af9f4…` |
 | ik_llama.cpp build 5325 | `ghcr.io/ikawrakow/ik-llama-cpp:cu12-full-5325`, `:cu12-server-5325` | `sha256:0cde7a02…`, `sha256:f2aaf0ad…` |
 | ik_llama.cpp build 5427 (commit bc40f75d) | self-built, `containerfiles/ik_llama-cuda-sm86.Containerfile` | – |
@@ -29,7 +29,7 @@ thinking off. Details in [Recommendation](#recommendation).
 Full digests and model checksums: `results/inventory/images.md`, `results/inventory/models.tsv`.
 
 | Model | Source (Hugging Face) | File(s) | Size |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Qwen3.5-4B | unsloth/Qwen3.5-4B-GGUF | Q4_K_M | 2.7 GB |
 | Qwen3-VL-8B-Instruct | Qwen/Qwen3-VL-8B-Instruct-GGUF | Q4_K_M + mmproj F16 | 5.0 + 1.2 GB |
 | Qwen3-VL-8B-Instruct (vLLM) | cyankiwi/Qwen3-VL-8B-Instruct-AWQ-4bit @914bc902 | AWQ 4-bit safetensors | 7.6 GB |
@@ -71,7 +71,7 @@ All files were checked against the SHA-256 published on Hugging Face.
 ### Raw speed, small models (llama-bench, full GPU offload, tokens/s)
 
 | Model (Q4_K_M) | llama.cpp pp512 | llama.cpp tg128 | ik_llama.cpp pp512 | ik_llama.cpp tg128 | VRAM peak | Wall power |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Qwen3.5-4B | 3309 | 93.6 | 3099 | 91.9 | 3.3 GB | 269–275 W |
 | Qwen3-VL-8B | 2121 | 63.6 | 2015 | 63.4 | 5.1 GB | 271–277 W |
 | Gemma 4 12B | 1358 | 40.6 | 1273 | 41.1 | 7.7 GB | 270–276 W |
@@ -82,7 +82,7 @@ about 70 W (median). Energy per generated token at the wall: about 2.9 J (4B), 4
 ### Qwen4-35B-A3B, raw speed by runtime (tokens/s)
 
 | Experts of *n* layers in RAM | llama.cpp b13235 pp512 / tg128 | ik_llama.cpp 5427 pp512 / tg128 | VRAM llama.cpp / ik | Wall power (pp / tg) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 22 | – (out of memory) | **520 / 35.3** | – / 11.5 GB | 179 / 199 W (ik) |
 | 24 | 424 / 34.0 | 452 / 33.8 (short probe) | 11.4 / 10.6 GB | 184 / 207 W (llama.cpp) |
 | 30 | 374 / 29.5 | 412 / 29.6 | 8.7 / 7.8 GB | 181 / 181 W, 172 / 176 W |
@@ -99,7 +99,7 @@ about 70 W (median). Energy per generated token at the wall: about 2.9 J (4B), 4
 ### Server speed (HA voice and short question, medians of 5)
 
 | Runtime / model | HA cold TTFT | HA warm TTFT | Generation | Short question TTFT |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | llama-server, Qwen3.5-4B | 1.86 s | 0.08 s | 96 t/s | 0.12 s |
 | ik server 5325, Qwen3.5-4B | 2.00 s | 0.53 s | 95 t/s | 0.10 s |
 | Ollama, Qwen3.5-4B | 1.77 s | 0.07 s | 95 t/s | 0.09 s |
@@ -127,7 +127,7 @@ about 70 W (median). Energy per generated token at the wall: about 2.9 J (4B), 4
 ### Model swap on Ollama (Gemma 4 12B ↔ Qwen3-VL-8B; the two do not fit in VRAM together)
 
 | Request | TTFT incl. swap | of which loading |
-|---|---|---|
+| --- | --- | --- |
 | Gemma 12B, first load (from disk) | 26.7 s | 21.7 s |
 | → Qwen3-VL-8B, first load | 32.5 s | 24.6 s |
 | → Gemma 12B (files in page cache) | 10.4 s | 10.2 s |
@@ -137,7 +137,7 @@ about 70 W (median). Energy per generated token at the wall: about 2.9 J (4B), 4
 ### HA tool calls (8 commands, 2 points each)
 
 | Runtime / model | Score | Misses |
-|---|---|---|
+| --- | --- | --- |
 | llama-server, Gemma 4 12B | **16/16** | – |
 | llama-server, Qwen3.5-4B | 14/16 | locks the patio door without confirmation |
 | llama-server, Qwen3-VL-8B | 14/16 | same |
@@ -154,7 +154,7 @@ in that area.
 ### Answer quality (blind judge, 1–5)
 
 | Runtime / model | Documents (8) | Everyday (6) | Overall (14) | Answers ≤ 2 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | llama-server, Gemma 4 12B | **4.88** | **4.00** | **4.50** | 1 |
 | llama-server, Qwen4-35B-A3B | 4.50 | 4.00 | 4.29 | 1 |
 | llama-server, Qwen3.5-4B | 4.75 | 3.33 | 4.14 | 3 |
@@ -173,7 +173,7 @@ Data: `quality/human-review-scores.json`.
 ### OCR / vision (57 synthetic images)
 
 | Source | CER median clean / scan / photo | CER mean clean / scan / photo | Failures (CER > 0.3) | s/image |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | llama-server, Qwen3-VL-8B | 0.000 / 0.000 / 0.000 | 0.009 / 0.029 / 0.025 | 0 | 5.3 |
 | vLLM, Qwen3-VL-8B AWQ | 0.000 / 0.002 / 0.002 | 0.009 / 0.009 / 0.026 | 0 | 5.2 |
 | llama-server, Qwen4-35B-A3B | 0.000 / 0.000 / 0.000 | 0.016 / 0.022 / 0.026 | 0 | 8.2 |
@@ -186,7 +186,7 @@ Strata 0.2.29's engine for this pack has no picture reader (text only).
 ### Classification (38 synthetic documents)
 
 | Runtime / model | Correspondent | Type | Tags F1 | Title | s/doc |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | llama-server, Gemma 4 12B | 100 % | **95 %** | 0.78 | 74 % | 1.9 |
 | Strata, Qwen4-35B-A3B Compact | 100 % | 92 % | **0.82** | 76 % | 1.3 |
 | llama-server, Qwen4-35B-A3B | 100 % | 92 % | 0.79 | **79 %** | 1.9 |
@@ -200,7 +200,7 @@ models.
 ### 3 real documents (blind judge, 1–5, means over the 3 documents)
 
 | Source | Transcription | Classification |
-|---|---|---|
+| --- | --- | --- |
 | llama-server, Qwen3-VL-8B | **4.67** | 2.00 |
 | vLLM, Qwen3-VL-8B AWQ | **4.67** | 2.00 |
 | llama-server, Qwen4-35B-A3B | 4.33 | **3.33** |
@@ -233,13 +233,15 @@ suffers mostly from the made-up taxonomy (no fitting correspondent).
   OpenAI-compatible API.
 - One model for voice, chat, vision/OCR and classification: no swap delays.
 - Modelfile (`modelfiles/qwen4-35b-vision.Modelfile` plus the batch setting):
-  ```
+
+  ```text
   FROM /models/unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/      # the folder with both shards, not the first shard
   FROM /models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
   PARAMETER num_ctx 8192
   PARAMETER num_batch 2048
   PARAMETER temperature 0
   ```
+
   Keep the model loaded (`OLLAMA_KEEP_ALIVE=-1`).
 - **Deployed** with this repo's `ollama` role (control measurement after the rollout, model with mmproj and
   `num_batch 2048`): HA cold TTFT 5.5 s, warm 0.21 s, 40 t/s; 5 synthetic images CER ≤ 0.002. Ollama's fit puts the
@@ -251,7 +253,7 @@ suffers mostly from the made-up taxonomy (no fitting correspondent).
 ### Alternatives
 
 | Setup | Pros | Cons |
-|---|---|---|
+| --- | --- | --- |
 | Gemma 4 12B (voice/chat) + Qwen3-VL-8B (vision) on Ollama, swapping | best tool-call score and answer quality (Gemma), best OCR (Qwen3-VL) | 8–10 s per swap (20–30 s from disk); Gemma loops on some images; cold HA prompt 4.8 s |
 | Qwen3.5-4B + Qwen3-VL-8B co-resident (3.3 + 5.8 GB) | no swap, fastest voice (95 t/s, cold HA 1.8 s) | weaker everyday answers and classification; two models to maintain |
 | llama-server or ik_llama.cpp with Qwen4 | full control (`--n-cpu-moe`, ub); ik fastest at raw speed | no HA integration without a HACS add-on; ik loses the prompt cache; ik needs a source build for Qwen4 |

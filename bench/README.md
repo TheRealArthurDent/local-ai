@@ -1,6 +1,5 @@
 # Local LLM runtime comparison (deepthought)
 
-
 Results and recommendation: [RESULTS.md](RESULTS.md).
 Benchmarks of llama.cpp, ik_llama.cpp, Ollama, vLLM and Strata on deepthought (RTX 3060 12 GB, Ryzen 7 5700X, 32 GB
 RAM),
