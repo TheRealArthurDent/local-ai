@@ -5,10 +5,12 @@ LLM runtimes as Docker containers on `deepthought` (192.168.1.8, Debian 13 trixi
 
 ## State of the repo
 
-- Phase 2: runtime and model comparison (Ollama, llama.cpp, ik_llama.cpp, Strata, vLLM). Speed and quality are
-  measured separately; the result is a report with a recommendation, and the user decides.
-- After the decision: an Ansible role with a Compose file and a Molecule test deploys the chosen runtime, like
-  smart-home and private-cloud.
+- The runtime comparison (Ollama, llama.cpp, ik_llama.cpp, Strata, vLLM) is done; the user chose **Ollama with
+  Qwen4-35B-A3B** as the single model for voice, OCR and classification (2026-12-15).
+- **Deployment is Ansible**: `ansible/deploy.yaml` with the role `ollama` downloads the pinned model files
+  (checked by sha256) to `/var/lib/local-ai/models`, writes the Modelfiles to `/etc/docker/ollama/modelfiles`,
+  copies `ollama/docker-compose.yaml` and runs it as project `ollama`, then runs `ollama create` for a new model or a
+  changed Modelfile. `tests/test_ollama_compose.py` keeps compose file and role defaults in line.
 - **infrastructure provides the host**: inventory, NVIDIA driver and Container Toolkit (GPU in containers through CDI,
   `--device nvidia.com/gpu=all`, no Vulkan/GL), Docker, the `claude` user with Remote Control. Without infrastructure's
   bootstrap on the host, this stack doesn't start.
@@ -22,25 +24,40 @@ LLM runtimes as Docker containers on `deepthought` (192.168.1.8, Debian 13 trixi
 `raspi` and `dungeon` are production and not part of this repo. A shared `PreToolUse` guard from homelab-engineering
 (installed into `~/.claude`) blocks risky actions; don't work around a block, hand the user the command instead.
 
+Always pass `--limit <host>` to `ansible-playbook`; `deploy.yaml` refuses to run without it.
+
 ## Rules
 
 - This repo is public: no security-relevant details (exposure, access control, weaknesses) in code, comments,
   commits, PRs or issues. Those go to the private homelab-security repo.
+- A model file is pinned by Hugging Face revision and sha256 in the role's defaults; a split GGUF needs its
+  directory in the Modelfile's `FROM`, not its first shard.
 - Models and test documents never enter the repo (`.gitignore` covers `*.gguf`, `*.safetensors`, `bench/data/`).
   Test documents from Paperless stay on deepthought and are deleted after the comparison.
 - Container images are pinned and updated by Renovate; prefer Docker Hub (release dates for Renovate's
   `minimumReleaseAge`). Self-built images get no `minimumReleaseAge`.
 - deepthought is shared by several sessions: use a separate git worktree per session.
 
+## Layout
+
+- `ollama/docker-compose.yaml` – the stack; image pinned by tag and digest, updated by Renovate
+- `ansible/` – `deploy.yaml`, `inventory/hosts.yaml`, `requirements.yaml`, the role `roles/ollama` and its Molecule
+  scenario `molecule/default/` (no Docker daemon, no downloads: it checks files, directories and Modelfiles)
+- `tests/` – pytest tests (compose file, `--limit` guard, rulesets, repo settings, repo hygiene)
+
 ## Commands
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pre-commit install
-.venv/bin/pytest tests                                  # unit tests
+(cd ansible && ../.venv/bin/ansible-galaxy collection install -r requirements.yaml)
+.venv/bin/pytest tests                                  # unit tests (the --limit guard tests need the collections)
+(cd ansible && ../.venv/bin/molecule test)             # role test in a trixie container, needs Docker
+(cd ansible && ../.venv/bin/ansible-lint --strict)     # must report 0 findings (CI blocks)
+(cd ansible && ../.venv/bin/ansible-playbook deploy.yaml --limit deepthought --check --diff)
 .venv/bin/pre-commit run --all-files                    # whitespace, YAML, gitleaks, renovate config, actionlint
 ```
 
-CI runs on every PR: unit tests (`tests.yaml`), codespell, zizmor (`zizmor.yaml`, workflow lint in the version of its
+CI runs on every PR: unit tests (`tests.yaml`), Ansible lint and Molecule (`ansible.yaml`), codespell, zizmor (`zizmor.yaml`, workflow lint in the version of its
 pre-commit hook) and reviewdog (misspell, actionlint, yamllint, markdownlint). Required checks for `main` are in
 `.github/rulesets/`; a required job must run on every PR (no `paths` filter), or `tests/test_rulesets.py` fails.
 
@@ -52,6 +69,9 @@ pre-commit hook) and reviewdog (misspell, actionlint, yamllint, markdownlint). R
   tests.
 - YAML files use the `.yaml` extension, not `.yml`, unless a tool requires a fixed name.
 - Everything in the repo is written in English, even when the user chats in German.
+
+When writing or changing the Ansible role, follow the shared `ansible-role` skill (installed from
+homelab-engineering).
 
 ## Working with the user
 

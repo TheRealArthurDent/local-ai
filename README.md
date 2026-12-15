@@ -14,7 +14,7 @@ Paperless needs quality, the voice assistant needs a short time to the first tok
 
 - [infrastructure](https://github.com/TheRealArthurDent/infrastructure) sets up the host: inventory, NVIDIA driver
   and Container Toolkit (GPU in containers through CDI, `--device nvidia.com/gpu=all`), Docker, and the `claude` user.
-- This repo holds the LLM stack: runtimes as containers, deployed by an Ansible role with a Molecule test, like
+- This repo holds the LLM stack: Ollama as a container, deployed by an Ansible role with a Molecule test, like
   smart-home and private-cloud.
 - smart-home and private-cloud only hold the connection to deepthought (Home Assistant integration, Paperless
   settings).
@@ -22,7 +22,8 @@ Paperless needs quality, the voice assistant needs a short time to the first tok
 
 ## State
 
-Phase 2 of the plan: comparing runtimes and models on the real hardware, before one of them is deployed for good.
+**Ollama with Qwen4-35B-A3B** serves voice, OCR and classification, chosen after comparing runtimes and models on
+the real hardware. The runtimes in the comparison:
 
 | Runtime | Why it is in the comparison |
 | --- | --- |
@@ -37,6 +38,18 @@ per OCR page, VRAM and RAM, power at the wall) and quality, separately: quality 
 quantization, speed on the runtime. Quality is scored against Paperless documents that are already classified,
 and by a blind LLM-as-a-judge rating of OCR transcripts and free answers in German. The results and the
 recommendation land in this repo.
+
+## Deployment
+
+```sh
+cd ansible
+ansible-galaxy collection install -r requirements.yaml
+ansible-playbook deploy.yaml --limit deepthought --check --diff
+ansible-playbook deploy.yaml --limit deepthought
+```
+
+The role downloads the model files (about 36 GB) once, checks them by sha256, and creates the model in Ollama.
+Ollama listens on port 11434.
 
 ## Development
 

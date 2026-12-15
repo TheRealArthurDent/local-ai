@@ -1,0 +1,9 @@
+- name: Converge
+  hosts: all
+  gather_facts: false
+  vars:
+    # No Docker daemon and no GPU inside the test container, and no 35 GB download in CI.
+    ollama_manage_containers: false
+    ollama_download_models: false
+  roles:
+    - ollama

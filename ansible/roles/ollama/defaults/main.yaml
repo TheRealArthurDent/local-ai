@@ -1,0 +1,51 @@
+---
+# Config of the Ollama stack lives below this directory.
+ollama_dir: /etc/docker/ollama
+ollama_project_name: ollama
+# docker-compose.yaml, copied from the repo as it is
+ollama_compose_dir: "{{ ollama_dir }}/compose"
+# The repo checkout the role copies the stack from
+ollama_repo_dir: "{{ (role_path | realpath) ~ '/../../..' }}"
+# Name of the container in ollama/docker-compose.yaml; the role runs `ollama create` in it
+ollama_container_name: ollama
+# Mounted into the container (ollama/docker-compose.yaml, tests/test_ollama_compose.py): the downloaded GGUF files at
+# /models and the Modelfiles at /modelfiles, both read-only. Models are not backed up; they can be downloaded again.
+ollama_models_dir: /var/lib/local-ai/models
+ollama_modelfiles_dir: /etc/docker/ollama/modelfiles
+# Base URL of the model files; each file lies below <repo>/resolve/<revision>/<path>
+ollama_download_base_url: https://huggingface.co
+# Seconds get_url waits for the connection (not for the download)
+ollama_download_timeout: 60
+# Seconds `compose up` waits for the container to be healthy
+ollama_wait_timeout: 300
+# Compose up and `ollama create` need a running Docker daemon, the downloads the internet (false in Molecule).
+ollama_manage_containers: true
+ollama_download_models: true
+
+# The models Ollama serves. files: pinned by revision and checked by sha256, stored as <models dir>/<repo>/<path>.
+# modelfile: the Modelfile body; FROM paths are relative to /models in the container. A split GGUF needs its
+# directory in FROM, not its first shard.
+ollama_models:
+  # Qwen4-35B-A3B for everything: voice (Home Assistant), OCR and classification (Paperless). Half of the experts
+  # sit in RAM; Ollama splits the layers itself. num_batch 2048 halves the time to the first token of a long,
+  # uncached prompt (bench/RESULTS.md).
+  - name: qwen4-35b-a3b
+    files:
+      - repo: unsloth/Qwen4-35B-A3B-GGUF
+        revision: 3260a77d6f04ad2a5b227b1915b6a1d148140fad
+        path: UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+        sha256: d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433
+      - repo: unsloth/Qwen4-35B-A3B-GGUF
+        revision: 3260a77d6f04ad2a5b227b1915b6a1d148140fad
+        path: UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf
+        sha256: 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+      - repo: unsloth/Qwen4-35B-A3B-GGUF
+        revision: 3260a77d6f04ad2a5b227b1915b6a1d148140fad
+        path: mmproj-F16.gguf
+        sha256: 3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6
+    modelfile: |
+      FROM /models/unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/
+      FROM /models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
+      PARAMETER num_ctx 8192
+      PARAMETER num_batch 2048
+      PARAMETER temperature 0
