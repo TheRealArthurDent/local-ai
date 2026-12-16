@@ -1,6 +1,0 @@
-gemma4-12b   TTFT  26.71s  load  21.73s  total  26.95s  loaded now: ['gemma4-12b']  VRAM: [7.5]
-qwen3vl-8b   TTFT  32.49s  load  24.55s  total  32.64s  loaded now: ['qwen3vl-8b']  VRAM: [5.8]
-gemma4-12b   TTFT  10.35s  load  10.16s  total  10.59s  loaded now: ['gemma4-12b']  VRAM: [7.5]
-qwen3vl-8b   TTFT   8.05s  load   7.99s  total   8.20s  loaded now: ['qwen3vl-8b']  VRAM: [5.8]
-gemma4-12b   TTFT  10.59s  load  10.43s  total  10.83s  loaded now: ['gemma4-12b']  VRAM: [7.5]
-gemma4-12b   TTFT   0.06s  load   0.00s  total   0.29s  loaded now: ['gemma4-12b']  VRAM: [7.5]

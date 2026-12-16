@@ -26,7 +26,9 @@ thinking off. Details in [Recommendation](#recommendation).
 | Strata 0.2.29 | `ghcr.io/niko1221/strata:0.2.29-cuda13` | `sha256:a6a07436053436eda13ee8b6905b149ba6e466eb68a8a3180ee4f3238198cb8e` |
 | Tesseract 5.5.0 (deu) | Debian trixie packages in `debian:trixie-slim` | – |
 
-Full digests and model checksums: `results/inventory/images.md`, `results/inventory/models.tsv`.
+Full digests and model checksums: `results/inventory/images.md`, `results/inventory/models.tsv`. Raw output of every
+run (JSON, power and GPU logs, model answers, transcriptions, blind sheets): `bench-results-2026-12.tar.gz` in the
+release [`bench-2026-12`](https://github.com/TheRealArthurDent/local-ai/releases/tag/bench-2026-12).
 
 | Model | Source (Hugging Face) | File(s) | Size |
 | --- | --- | --- | --- |

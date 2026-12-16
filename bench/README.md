@@ -2,8 +2,7 @@
 
 Results and recommendation: [RESULTS.md](RESULTS.md).
 Benchmarks of llama.cpp, ik_llama.cpp, Ollama, vLLM and Strata on deepthought (RTX 3060 12 GB, Ryzen 7 5700X, 32 GB
-RAM),
-December 2026. Containers run through Ansible as the deploy user (`--limit deepthought`); paths come from
+RAM), December 2026. Containers run through Ansible as the deploy user (`--limit deepthought`); paths come from
 `scripts/env.sh` (override `BENCH_DIR`, `MODELS_DIR`, `ANSIBLE_DIR`, `POWER_METER`, `RESULTS_DIR` as needed).
 
 - `ansible/`: pull-images, bench (llama-bench), serve (any OpenAI-compatible server), build-ik (ik_llama.cpp from
@@ -14,8 +13,12 @@ December 2026. Containers run through Ansible as the deploy user (`--limit deept
 - `fixtures/`: German HA Assist system prompt (158 made-up entities) and requests
 - `modelfiles/`: Ollama Modelfiles importing the same GGUF files
 - `quality/`: 22 German prompts (documents, everyday questions, HA tool calls), collector, tool-call checker,
-  blind-judging anonymizer, answers and scores
+  blind-judging anonymizer, prompts and score tables
 - `paperless/`: synthetic document generator (OCR/vision, 19 docs × clean/scan/photo) and classification set (38 docs,
-  household taxonomy), runners, scorers, results
-- `results/`: all runs (JSON + power + GPU logs), summary tables, image/model inventory
+  household taxonomy), runners, scorers, score tables
+- `results/`: summary tables, image/model inventory
+
+Raw output (runs with power and GPU logs, model answers, transcriptions, blind sheets) is git-ignored and published
+per benchmark round as a release asset: December 2026 is `bench-results-2026-12.tar.gz` in the release
+[`bench-2026-12`](https://github.com/TheRealArthurDent/local-ai/releases/tag/bench-2026-12).
 No model files, no generated images, and nothing from real documents are part of this folder.
