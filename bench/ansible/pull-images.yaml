@@ -1,0 +1,30 @@
+---
+# Pull the runtime images for the local LLM comparison onto deepthought (as the deploy user, through become).
+# Run from $ANSIBLE_DIR (infrastructure repo) so its inventory and ansible.cfg apply:
+#   $ANSIBLE_PLAYBOOK "$BENCH_DIR"/ansible/pull-images.yaml --limit deepthought
+- name: Pull LLM runtime images
+  hosts: deepthought
+  become: true
+  gather_facts: false
+  vars:
+    bench_images:
+      - ollama/ollama:0.40.22
+      - ghcr.io/ggml-org/llama.cpp:full-cuda-b13235
+      - ghcr.io/ggml-org/llama.cpp:server-cuda-b13235
+      - ghcr.io/ikawrakow/ik-llama-cpp:cu12-full-5325
+      - ghcr.io/ikawrakow/ik-llama-cpp:cu12-server-5325
+      - vllm/vllm-openai:v0.35.0
+  tasks:
+    - name: Pull image
+      community.docker.docker_image:
+        name: "{{ item }}"
+        source: pull
+      loop: "{{ bench_images }}"
+      register: bench_pull
+
+    - name: Show image digests
+      ansible.builtin.debug:
+        msg: "{{ item.item }} -> {{ item.image.RepoDigests | default([]) }}"
+      loop: "{{ bench_pull.results }}"
+      loop_control:
+        label: "{{ item.item }}"

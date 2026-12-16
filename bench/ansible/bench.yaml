@@ -1,0 +1,61 @@
+---
+# One llama-bench run in a throwaway container on deepthought's GPU.
+#   cd "$ANSIBLE_DIR"   # infrastructure repo, for its inventory and ansible.cfg
+#   $ANSIBLE_PLAYBOOK "$BENCH_DIR"/ansible/bench.yaml --limit deepthought \
+#     -e bench_model=unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf -e 'bench_args="-ngl 99 -p 512 -n 128 -r 20"'
+# GPU: CDI device request (driver cdi, nvidia.com/gpu=all), the same request `docker run --device nvidia.com/gpu=all`
+# sends. Models: $MODELS_DIR, mounted read-only at /models.
+- name: Run llama-bench
+  hosts: deepthought
+  become: true
+  gather_facts: false
+  vars:
+    bench_image: ghcr.io/ggml-org/llama.cpp:full-cuda-b13235
+    bench_binary: /app/llama-bench
+    bench_models_dir: "{{ lookup('env', 'MODELS_DIR') | default(lookup('env', 'HOME') ~ '/models', true) }}"
+    bench_model: ""          # path relative to bench_models_dir
+    bench_args: "-ngl 99 -p 512 -n 128 -r 5"
+    bench_result_dir: "{{ lookup('env', 'RESULTS_DIR') | default(playbook_dir ~ '/../results/runs', true) }}"
+    bench_name: >-
+      {{ bench_model | basename | regex_replace('\\.gguf$', '') }}-{{ lookup('pipe', 'date +%Y%m%dT%H%M%S') }}
+  tasks:
+    - name: Require a model
+      ansible.builtin.assert:
+        that: bench_model | length > 0
+
+    - name: Run llama-bench and remove the container
+      block:
+        - name: Run llama-bench in a container
+          community.docker.docker_container:
+            name: "llama-bench"
+            image: "{{ bench_image }}"
+            pull: never
+            detach: false
+            # Not auto_remove: the module can't return the output then. The block's always removes the container.
+            auto_remove: false
+            entrypoint: ["{{ bench_binary }}"]
+            command: "{{ bench_command | default('-m /models/' ~ bench_model ~ ' -o json ' ~ bench_args) }}"
+            volumes:
+              - "{{ bench_models_dir }}:/models:ro"
+            device_requests:
+              - driver: cdi
+                device_ids: ["nvidia.com/gpu=all"]
+            output_logs: true
+          register: bench_run
+
+      always:
+        - name: Remove the container
+          community.docker.docker_container:
+            name: llama-bench
+            state: absent
+
+    - name: Save result (stdout JSON plus run metadata)
+      ansible.builtin.copy:
+        dest: "{{ bench_result_dir }}/{{ bench_name }}.json"
+        owner: "{{ lookup('env', 'USER') }}"
+        group: "{{ lookup('env', 'USER') }}"
+        mode: "0644"
+        content: >-
+          {{ {'image': bench_image, 'model': bench_model, 'args': bench_args,
+              'command': '/app/llama-bench -m /models/' ~ bench_model ~ ' -o json ' ~ bench_args,
+              'output': bench_run.container.Output | default('')} | to_nice_json }}

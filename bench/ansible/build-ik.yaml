@@ -1,0 +1,31 @@
+---
+# Build ik_llama.cpp (sm_86) from a pinned checkout on deepthought.
+#   git clone https://github.com/ikawrakow/ik_llama.cpp "$BENCH_DIR"/build/ik_llama.cpp && git -C ... checkout <commit>
+#   cd "$ANSIBLE_DIR"   # infrastructure repo, for its inventory and ansible.cfg
+#   $ANSIBLE_PLAYBOOK "$BENCH_DIR"/ansible/build-ik.yaml --limit deepthought -e ik_commit=<short sha>
+- name: Build ik_llama.cpp image
+  hosts: deepthought
+  become: true
+  gather_facts: false
+  vars:
+    ik_src: "{{ lookup('env', 'IK_SRC') | default(playbook_dir ~ '/../build/ik_llama.cpp', true) }}"
+    # copy containerfiles/ik_llama-cuda-sm86.Containerfile into ik_src first
+    ik_containerfile: ik_llama-cuda-sm86.Containerfile
+    ik_commit: bc40f75d
+    ik_build_number: 5427
+  tasks:
+    - name: Build image
+      community.docker.docker_image:
+        name: local/ik-llama-cpp
+        tag: "sm86-{{ ik_build_number }}-{{ ik_commit }}"
+        source: build
+        build:
+          path: "{{ ik_src }}"
+          dockerfile: "{{ ik_containerfile }}"
+          pull: true
+          rm: true
+      register: ik_build
+
+    - name: Show image id
+      ansible.builtin.debug:
+        msg: "{{ ik_build.image.Id | default('') }}"

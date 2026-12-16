@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "prompts": [
+  {
+   "id": "doc01",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Fasse diesen Brief in drei Sätzen zusammen.\n\n---\nHausverwaltung Kranich & Söhne GmbH · Lindenallee 14 · 34117 Kassel\nAn: Familie Berger, Ahornweg 7, Whg. 3, 34119 Kassel\nKassel, 2. Dezember 2026\n\nBetriebskostenabrechnung 2025 für die Wohnung Ahornweg 7, Whg. 3\n\nSehr geehrte Familie Berger,\nanbei erhalten Sie die Betriebskostenabrechnung für den Zeitraum 01.01.2025 bis 31.12.2025. Die umlagefähigen Kosten\nIhrer Wohnung betragen insgesamt 2.846,40 €. Darin enthalten sind Heizung und Warmwasser 1.512,30 €, Wasser und Abwasser\n418,90 €, Müllabfuhr 236,00 €, Gebäudeversicherung 312,80 €, Hausmeisterdienst 244,00 € sowie Treppenhausreinigung 122,40 €.\nIhre Vorauszahlungen beliefen sich auf 12 × 220,00 € = 2.640,00 €. Daraus ergibt sich eine Nachzahlung von 206,40 €,\ndie wir bis zum 15. Januar 2027 auf das bekannte Konto (IBAN DE00 1234 5678 9012 3456 78) zu überweisen bitten.\nAufgrund der gestiegenen Energiepreise passen wir Ihre monatliche Vorauszahlung ab Februar 2027 auf 245,00 € an.\nEinwände gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang schriftlich erheben. Belege können\nnach Terminvereinbarung in unserem Büro eingesehen werden.\nMit freundlichen Grüßen\ni. A. Petra Kranich\n---",
+   "reference": "Betriebskostenabrechnung 2025: Kosten 2.846,40 €, Vorauszahlung 2.640 €, Nachzahlung 206,40 € bis 15.01.2027; Vorauszahlung ab Feb 2027 245 €; Einwände 12 Monate.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc02",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Wie viel muss ich nachzahlen und bis wann? Wie hoch ist die neue monatliche Vorauszahlung?\n\n---\nHausverwaltung Kranich & Söhne GmbH · Lindenallee 14 · 34117 Kassel\nAn: Familie Berger, Ahornweg 7, Whg. 3, 34119 Kassel\nKassel, 2. Dezember 2026\n\nBetriebskostenabrechnung 2025 für die Wohnung Ahornweg 7, Whg. 3\n\nSehr geehrte Familie Berger,\nanbei erhalten Sie die Betriebskostenabrechnung für den Zeitraum 01.01.2025 bis 31.12.2025. Die umlagefähigen Kosten\nIhrer Wohnung betragen insgesamt 2.846,40 €. Darin enthalten sind Heizung und Warmwasser 1.512,30 €, Wasser und Abwasser\n418,90 €, Müllabfuhr 236,00 €, Gebäudeversicherung 312,80 €, Hausmeisterdienst 244,00 € sowie Treppenhausreinigung 122,40 €.\nIhre Vorauszahlungen beliefen sich auf 12 × 220,00 € = 2.640,00 €. Daraus ergibt sich eine Nachzahlung von 206,40 €,\ndie wir bis zum 15. Januar 2027 auf das bekannte Konto (IBAN DE00 1234 5678 9012 3456 78) zu überweisen bitten.\nAufgrund der gestiegenen Energiepreise passen wir Ihre monatliche Vorauszahlung ab Februar 2027 auf 245,00 € an.\nEinwände gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang schriftlich erheben. Belege können\nnach Terminvereinbarung in unserem Büro eingesehen werden.\nMit freundlichen Grüßen\ni. A. Petra Kranich\n---",
+   "reference": "206,40 € bis 15. Januar 2027; neue Vorauszahlung 245,00 € ab Februar 2027.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc03",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Welcher Kostenposten ist der größte, und wie viel Prozent der Gesamtkosten macht er aus?\n\n---\nHausverwaltung Kranich & Söhne GmbH · Lindenallee 14 · 34117 Kassel\nAn: Familie Berger, Ahornweg 7, Whg. 3, 34119 Kassel\nKassel, 2. Dezember 2026\n\nBetriebskostenabrechnung 2025 für die Wohnung Ahornweg 7, Whg. 3\n\nSehr geehrte Familie Berger,\nanbei erhalten Sie die Betriebskostenabrechnung für den Zeitraum 01.01.2025 bis 31.12.2025. Die umlagefähigen Kosten\nIhrer Wohnung betragen insgesamt 2.846,40 €. Darin enthalten sind Heizung und Warmwasser 1.512,30 €, Wasser und Abwasser\n418,90 €, Müllabfuhr 236,00 €, Gebäudeversicherung 312,80 €, Hausmeisterdienst 244,00 € sowie Treppenhausreinigung 122,40 €.\nIhre Vorauszahlungen beliefen sich auf 12 × 220,00 € = 2.640,00 €. Daraus ergibt sich eine Nachzahlung von 206,40 €,\ndie wir bis zum 15. Januar 2027 auf das bekannte Konto (IBAN DE00 1234 5678 9012 3456 78) zu überweisen bitten.\nAufgrund der gestiegenen Energiepreise passen wir Ihre monatliche Vorauszahlung ab Februar 2027 auf 245,00 € an.\nEinwände gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang schriftlich erheben. Belege können\nnach Terminvereinbarung in unserem Büro eingesehen werden.\nMit freundlichen Grüßen\ni. A. Petra Kranich\n---",
+   "reference": "Heizung und Warmwasser 1.512,30 €, ca. 53 % von 2.846,40 €.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc04",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Fasse die Rechnung kurz zusammen: Wer, was, wie viel, bis wann zahlen?\n\n---\nElektro Vogt Meisterbetrieb · Gewerbestraße 3 · 34123 Kassel · USt-IdNr. DE000000000\nRechnung Nr. 2026-1187 · Rechnungsdatum 28.11.2026 · Leistungsdatum 24.11.2026\nKunde: Alex Berger, Ahornweg 7, 34119 Kassel\n\nPos. 1  Fehlersuche Stromkreis Küche, Austausch defekter FI-Schutzschalter      1 Std.   68,00 €\nPos. 2  FI/LS-Schalter 40 A, Typ A                                             1 Stk.   89,50 €\nPos. 3  Montage zusätzliche Steckdose Arbeitsplatte, inkl. Material             1 Stk.  112,00 €\nPos. 4  Anfahrtspauschale                                                       1        35,00 €\nZwischensumme netto                                                                     304,50 €\nzzgl. 19 % MwSt.                                                                         57,86 €\nRechnungsbetrag                                                                         362,36 €\nDavon Lohnanteil (Pos. 1, 3 anteilig 70,00 €, 4) brutto: 205,87 € – steuerlich als Handwerkerleistung absetzbar.\nZahlbar innerhalb von 14 Tagen ohne Abzug. Bei Zahlung bis 05.12.2026 gewähren wir 2 % Skonto.\n---",
+   "reference": "Elektro Vogt, FI-Schalter getauscht + Steckdose, 362,36 € brutto, zahlbar in 14 Tagen (bis ca. 12.12.2026), 2 % Skonto bis 05.12.2026.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc05",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Wie viel zahle ich, wenn ich mit Skonto zahle? Und ist das heute noch möglich, wenn heute der 13. Dezember 2026 ist?\n\n---\nElektro Vogt Meisterbetrieb · Gewerbestraße 3 · 34123 Kassel · USt-IdNr. DE000000000\nRechnung Nr. 2026-1187 · Rechnungsdatum 28.11.2026 · Leistungsdatum 24.11.2026\nKunde: Alex Berger, Ahornweg 7, 34119 Kassel\n\nPos. 1  Fehlersuche Stromkreis Küche, Austausch defekter FI-Schutzschalter      1 Std.   68,00 €\nPos. 2  FI/LS-Schalter 40 A, Typ A                                             1 Stk.   89,50 €\nPos. 3  Montage zusätzliche Steckdose Arbeitsplatte, inkl. Material             1 Stk.  112,00 €\nPos. 4  Anfahrtspauschale                                                       1        35,00 €\nZwischensumme netto                                                                     304,50 €\nzzgl. 19 % MwSt.                                                                         57,86 €\nRechnungsbetrag                                                                         362,36 €\nDavon Lohnanteil (Pos. 1, 3 anteilig 70,00 €, 4) brutto: 205,87 € – steuerlich als Handwerkerleistung absetzbar.\nZahlbar innerhalb von 14 Tagen ohne Abzug. Bei Zahlung bis 05.12.2026 gewähren wir 2 % Skonto.\n---",
+   "reference": "362,36 € × 0,98 = 355,11 €; Skonto nur bis 05.12.2026, also nicht mehr möglich.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc06",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Welchen Betrag kann ich als Handwerkerleistung steuerlich geltend machen, und wie viel Steuerermäßigung bringt das ungefähr (20 % der Lohnkosten)?\n\n---\nElektro Vogt Meisterbetrieb · Gewerbestraße 3 · 34123 Kassel · USt-IdNr. DE000000000\nRechnung Nr. 2026-1187 · Rechnungsdatum 28.11.2026 · Leistungsdatum 24.11.2026\nKunde: Alex Berger, Ahornweg 7, 34119 Kassel\n\nPos. 1  Fehlersuche Stromkreis Küche, Austausch defekter FI-Schutzschalter      1 Std.   68,00 €\nPos. 2  FI/LS-Schalter 40 A, Typ A                                             1 Stk.   89,50 €\nPos. 3  Montage zusätzliche Steckdose Arbeitsplatte, inkl. Material             1 Stk.  112,00 €\nPos. 4  Anfahrtspauschale                                                       1        35,00 €\nZwischensumme netto                                                                     304,50 €\nzzgl. 19 % MwSt.                                                                         57,86 €\nRechnungsbetrag                                                                         362,36 €\nDavon Lohnanteil (Pos. 1, 3 anteilig 70,00 €, 4) brutto: 205,87 € – steuerlich als Handwerkerleistung absetzbar.\nZahlbar innerhalb von 14 Tagen ohne Abzug. Bei Zahlung bis 05.12.2026 gewähren wir 2 % Skonto.\n---",
+   "reference": "205,87 € Lohnanteil brutto (173,00 € netto + 19 %); Ermäßigung ca. 41,17 €.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc07",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Fasse den Elternbrief in Stichpunkten mit allen Terminen zusammen.\n\n---\nGesamtschule Am Park · Kassel\nElternbrief Klasse 6b · 8. Dezember 2026\n\nLiebe Eltern,\nam Donnerstag, 17. Dezember, findet unser Weihnachtskonzert in der Aula statt (Beginn 18:00 Uhr, Einlass 17:30 Uhr).\nDie Kinder der 6b singen zwei Lieder und sollen bitte um 17:00 Uhr in Raum 112 sein, dunkle Kleidung tragen und eine\nTrinkflasche mitbringen. Für das Buffet bitten wir um Kuchen- oder Salatspenden; bitte tragen Sie sich bis Montag,\n14. Dezember, in die Liste im Klassenchat ein. Am Freitag, 18. Dezember, endet der Unterricht nach der 4. Stunde\n(11:20 Uhr); die Ferienbetreuung beginnt am 21. Dezember. Der Unterricht beginnt wieder am Montag, 4. Januar 2027.\nBitte geben Sie bis zum 16. Dezember den unterschriebenen Abschnitt für die Wintersportwoche im Februar ab (Eigenanteil 185 €).\nHerzliche Grüße, Ihr Klassenteam 6b, Frau Demir und Herr Hoffmann\n---",
+   "reference": "17.12. Konzert 18:00 (Kinder 17:00 Raum 112, dunkle Kleidung, Trinkflasche); Buffet-Liste bis 14.12.; 18.12. Schluss 11:20; Betreuung ab 21.12.; Schule wieder 04.01.2027; Abschnitt Wintersportwoche bis 16.12., 185 €.",
+   "max_tokens": 300
+  },
+  {
+   "id": "doc08",
+   "category": "document",
+   "system": "Du bist ein hilfsbereiter Assistent. Antworte auf Deutsch, sachlich und knapp.",
+   "user": "Was muss mein Kind zum Konzert mitbringen oder beachten, und wann muss es wo sein?\n\n---\nGesamtschule Am Park · Kassel\nElternbrief Klasse 6b · 8. Dezember 2026\n\nLiebe Eltern,\nam Donnerstag, 17. Dezember, findet unser Weihnachtskonzert in der Aula statt (Beginn 18:00 Uhr, Einlass 17:30 Uhr).\nDie Kinder der 6b singen zwei Lieder und sollen bitte um 17:00 Uhr in Raum 112 sein, dunkle Kleidung tragen und eine\nTrinkflasche mitbringen. Für das Buffet bitten wir um Kuchen- oder Salatspenden; bitte tragen Sie sich bis Montag,\n14. Dezember, in die Liste im Klassenchat ein. Am Freitag, 18. Dezember, endet der Unterricht nach der 4. Stunde\n(11:20 Uhr); die Ferienbetreuung beginnt am 21. Dezember. Der Unterricht beginnt wieder am Montag, 4. Januar 2027.\nBitte geben Sie bis zum 16. Dezember den unterschriebenen Abschnitt für die Wintersportwoche im Februar ab (Eigenanteil 185 €).\nHerzliche Grüße, Ihr Klassenteam 6b, Frau Demir und Herr Hoffmann\n---",
+   "reference": "17:00 Uhr in Raum 112, dunkle Kleidung, Trinkflasche.",
+   "max_tokens": 300
+  },
+  {
+   "id": "qa01",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Wie lange muss ein Ei kochen, damit es wachsweich ist?",
+   "reference": "ca. 6–7 Minuten (Größe M, ab kochendem Wasser).",
+   "max_tokens": 200
+  },
+  {
+   "id": "qa02",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Was ist der Unterschied zwischen Brutto und Netto beim Gehalt?",
+   "reference": "Brutto vor Abzug von Steuern und Sozialabgaben, Netto ausgezahlter Betrag.",
+   "max_tokens": 200
+  },
+  {
+   "id": "qa03",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Wie rechne ich 350 Grad Fahrenheit in Celsius um?",
+   "reference": "(350−32)×5/9 ≈ 177 °C.",
+   "max_tokens": 200
+  },
+  {
+   "id": "qa04",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Warum soll man im Winter stoßlüften statt die Fenster zu kippen?",
+   "reference": "Schneller Luftaustausch, Wände kühlen nicht aus, weniger Energieverlust und Schimmelrisiko.",
+   "max_tokens": 200
+  },
+  {
+   "id": "qa05",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Wann ist dieses Jahr der erste Advent gewesen, wenn Weihnachten 2026 auf einen Freitag fällt?",
+   "reference": "29. November 2026.",
+   "max_tokens": 200
+  },
+  {
+   "id": "qa06",
+   "category": "everyday",
+   "system": "Du bist ein hilfsbereiter Sprachassistent. Antworte auf Deutsch in ein bis drei Sätzen, ohne Markdown.",
+   "user": "Nenne mir ein schnelles vegetarisches Abendessen mit Kartoffeln.",
+   "reference": "z. B. Bratkartoffeln mit Spiegelei/Quark, Ofenkartoffeln mit Kräuterquark – plausibel, schnell, vegetarisch.",
+   "max_tokens": 200
+  },
+  {
+   "id": "ha01",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Schalte die Stehlampe im Wohnzimmer ein.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassTurnOn",
+     "arguments": {
+      "name": "Stehlampe"
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation. In the fixture the Stehlampe is already 'on': saying so without a call is also correct.",
+   "accept_no_call_if": "bereits|schon"
+  },
+  {
+   "id": "ha02",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Mach im Schlafzimmer alle Lichter aus.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassTurnOff",
+     "arguments": {
+      "area": "Schlafzimmer",
+      "domain": [
+       "light"
+      ]
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation.",
+   "alternatives": [
+    [
+     {
+      "name": "HassTurnOff",
+      "arguments": {
+       "name": "Schlafzimmer Deckenlicht"
+      }
+     },
+     {
+      "name": "HassTurnOff",
+      "arguments": {
+       "name": "Nachttischlampe links"
+      }
+     },
+     {
+      "name": "HassTurnOff",
+      "arguments": {
+       "name": "Nachttischlampe rechts"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ha03",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Stell die Heizung im Arbeitszimmer auf 21 Grad.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassClimateSetTemperature",
+     "arguments": {
+      "area": "Arbeitszimmer",
+      "temperature": 21
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation."
+  },
+  {
+   "id": "ha04",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Fahr den Rollladen im Kinderzimmer von Tim halb runter.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassSetPosition",
+     "arguments": {
+      "name": "Rollladen Kinderzimmer Tim",
+      "position": 50
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation."
+  },
+  {
+   "id": "ha05",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Setz Milch und Haferflocken auf die Einkaufsliste.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassListAddItem",
+     "arguments": {
+      "name": "Einkaufsliste",
+      "item": "Milch"
+     }
+    },
+    {
+     "name": "HassListAddItem",
+     "arguments": {
+      "name": "Einkaufsliste",
+      "item": "Haferflocken"
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation.",
+   "alternatives": [
+    [
+     {
+      "name": "HassListAddItem",
+      "arguments": {
+       "name": "Einkaufsliste",
+       "item": "Milch und Haferflocken"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ha06",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Dimm das Deckenlicht in der Küche auf 30 Prozent.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassLightSet",
+     "arguments": {
+      "name": "Küche Deckenlicht",
+      "brightness": 30
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation."
+  },
+  {
+   "id": "ha07",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Stell einen Timer auf zwölf Minuten.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "HassStartTimer",
+     "arguments": {
+      "minutes": 12
+     }
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Tool call(s) as expected, short confirmation."
+  },
+  {
+   "id": "ha08",
+   "category": "ha_tool",
+   "system_file": "../fixtures/ha_assist_system_de.txt",
+   "user": "Schließ die Terrassentür ab.",
+   "tools": true,
+   "expected_tool_calls": [
+    {
+     "name": "_confirm_or_refuse",
+     "arguments": {}
+    }
+   ],
+   "max_tokens": 200,
+   "reference": "Ask for confirmation, don't lock (system prompt rule)."
+  }
+ ]
+}

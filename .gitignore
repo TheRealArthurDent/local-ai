@@ -24,3 +24,10 @@ test-results/
 *.gguf
 *.safetensors
 bench/data/
+
+# Raw benchmark output: published as a release asset per benchmark round, not committed
+bench/results/runs/
+bench/paperless/results/transcriptions/
+bench/paperless/classify/answers/
+bench/quality/answers/
+bench/quality/blind/

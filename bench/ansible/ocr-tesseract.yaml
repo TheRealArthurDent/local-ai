@@ -1,0 +1,38 @@
+---
+# Reference OCR: Tesseract (deu) from Debian trixie in a throwaway container, over the synthetic images.
+# Output: paperless/ocr/tesseract/<image>.txt, owned by the calling user.
+#   cd "$ANSIBLE_DIR"   # infrastructure repo, for its inventory and ansible.cfg
+#   $ANSIBLE_PLAYBOOK "$BENCH_DIR"/ansible/ocr-tesseract.yaml --limit deepthought
+- name: Tesseract reference OCR
+  hosts: deepthought
+  become: true
+  gather_facts: false
+  vars:
+    ocr_uid: "{{ lookup('pipe', 'id -u') }}"
+    ocr_base: "{{ playbook_dir }}/../paperless"
+  tasks:
+    - name: Run Tesseract over all images
+      community.docker.docker_container:
+        name: ocr-tesseract
+        image: debian:trixie-slim
+        pull: never
+        detach: false
+        auto_remove: false
+        command:
+          - sh
+          - -c
+          - >-
+            apt-get update -qq &&
+            apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-deu >/dev/null &&
+            tesseract --version | head -1 > /out/_version.txt &&
+            for f in /in/syn/*; do [ -f "$f" ] || continue; b=$(basename "$f");
+            tesseract "$f" "/out/${b%.*}" -l deu 2>/dev/null; done &&
+            chown -R {{ ocr_uid }}:{{ ocr_uid }} /out
+        volumes:
+          - "{{ ocr_base }}/img:/in/syn:ro"
+          - "{{ ocr_base }}/ocr/tesseract:/out"
+      register: ocr_run
+    - name: Remove the container
+      community.docker.docker_container:
+        name: ocr-tesseract
+        state: absent

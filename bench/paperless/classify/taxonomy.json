@@ -1,0 +1,51 @@
+{
+ "correspondents": [
+  "Stadtwerke Kassel-Land",
+  "Musterversicherung AG",
+  "Finanzamt Kassel II",
+  "Testbank Kassel eG",
+  "Muster GmbH",
+  "Hausverwaltung Kranich & Söhne",
+  "Kita Sonnenblume",
+  "Gesamtschule Am Park",
+  "Praxis Dr. Sommer",
+  "Funkfix Telekommunikation",
+  "Elektro Vogt",
+  "Kfz-Werkstatt Radwechsel",
+  "Krankenkasse Gesundplus",
+  "Paketblitz Versand",
+  "Wasserverband Fulda-Nord"
+ ],
+ "document_types": [
+  "Rechnung",
+  "Vertrag",
+  "Bescheid",
+  "Kontoauszug",
+  "Lohnabrechnung",
+  "Schreiben",
+  "Mahnung",
+  "Versicherungsschein"
+ ],
+ "tags": [
+  "Strom",
+  "Wasser",
+  "Heizung",
+  "Miete",
+  "Steuer",
+  "Versicherung",
+  "Auto",
+  "Gesundheit",
+  "Kinder",
+  "Schule",
+  "Bank",
+  "Gehalt",
+  "Handwerker",
+  "Telefon & Internet",
+  "Online-Kauf",
+  "Garantie",
+  "Kündigung",
+  "Frist",
+  "Erstattung",
+  "Preiserhöhung"
+ ]
+}
