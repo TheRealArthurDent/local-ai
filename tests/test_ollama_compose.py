@@ -63,3 +63,15 @@ def test_every_model_file_is_pinned_and_checksummed():
         for file in model["files"]:
             assert re.fullmatch(r"[0-9a-f]{40}", file["revision"]), file
             assert re.fullmatch(r"[0-9a-f]{64}", file["sha256"]), file
+
+
+def test_the_api_is_published_on_the_hosts_loopback_only():
+    """Clients in the LAN go through infrastructure's reverse proxy; benchmarks on the host use localhost."""
+    assert service()["ports"] == ["127.0.0.1:11434:11434"]
+
+
+def test_the_reverse_proxy_reaches_ollama_in_the_network_siz():
+    """infrastructure's nginx proxies https://ollama.<host> to ollama:11434 in siz, which its stack role creates."""
+    assert service()["networks"] == ["siz"]
+    assert compose()["networks"]["siz"] == {"external": True}
+    assert service()["container_name"] == "ollama"
