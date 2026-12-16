@@ -1,4 +1,5 @@
 # German test data and raw model output of the runtime comparison are not English text.
 [codespell]
 skip = ./bench/fixtures,./bench/paperless/classify,./bench/paperless/results,./bench/quality/answers,./bench/quality/blind,./bench/quality/prompts.json,./bench/quality/tools.json,./bench/results/runs
-ignore-words-list = aktion,beginn,dezember,frist,garantie,januar,sie,tage,temperatur,titel,als,deine,ist,oder,offen,passt
+# siz: the name of infrastructure's reverse proxy network
+ignore-words-list = siz,aktion,beginn,dezember,frist,garantie,januar,sie,tage,temperatur,titel,als,deine,ist,oder,offen,passt
