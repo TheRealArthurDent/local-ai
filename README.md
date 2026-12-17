@@ -49,7 +49,8 @@ ansible-playbook deploy.yaml
 ```
 
 The role downloads the model files (about 36 GB) once, checks them by sha256, and creates the model in Ollama.
-Ollama listens on port 11434.
+Ollama listens on port 11434 of the host's loopback; clients in the network use
+`https://ollama.<host>` through infrastructure's reverse proxy (its network `siz` must exist first).
 
 ## Development
 

@@ -13,8 +13,12 @@ services:
       OLLAMA_KEEP_ALIVE: "-1"
       # One model fills the 12 GB of VRAM.
       OLLAMA_MAX_LOADED_MODELS: "1"
+    # Local clients (benchmarks) on the host's loopback; everyone else through infrastructure's reverse proxy at
+    # https://ollama.<host>
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
+    networks:
+      - siz
     volumes:
       - ollama:/root/.ollama
       # GGUF files and Modelfiles, written by the role; `ollama create` copies the model into the volume.
@@ -30,3 +34,8 @@ services:
 
 volumes:
   ollama:
+
+networks:
+  # infrastructure's network of its reverse proxy, created by its stack role
+  siz:
+    external: true
