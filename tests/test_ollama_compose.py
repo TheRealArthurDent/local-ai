@@ -70,8 +70,15 @@ def test_the_api_is_published_on_the_hosts_loopback_only():
     assert service()["ports"] == ["127.0.0.1:11434:11434"]
 
 
+def test_the_published_port_has_a_network_that_is_not_internal():
+    """siz is internal, and Docker publishes no ports of a container that is only in internal networks: the
+    project's default network carries the loopback port."""
+    assert "default" in service()["networks"]
+    assert not compose()["networks"].get("default", {}).get("internal", False)
+
+
 def test_the_reverse_proxy_reaches_ollama_in_the_network_siz():
     """infrastructure's nginx proxies https://ollama.<host> to ollama:11434 in siz, which its stack role creates."""
-    assert service()["networks"] == ["siz"]
+    assert "siz" in service()["networks"]
     assert compose()["networks"]["siz"] == {"external": True}
     assert service()["container_name"] == "ollama"
