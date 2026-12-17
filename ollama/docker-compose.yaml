@@ -19,6 +19,8 @@ services:
       - "127.0.0.1:11434:11434"
     networks:
       - siz
+      # siz is internal, and Docker publishes no ports of a container only in internal networks
+      - default
     volumes:
       - ollama:/root/.ollama
       # GGUF files and Modelfiles, written by the role; `ollama create` copies the model into the volume.
