@@ -9,6 +9,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 test-results/
+*.egg-info/
+build/
 
 # Ansible (ansible-lint caches collections and roles here)
 .ansible/
