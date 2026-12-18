@@ -52,6 +52,12 @@ The role downloads the model files (about 36 GB) once, checks them by sha256, an
 Ollama listens on port 11434 of the host's loopback; clients in the network use
 `https://ollama.<host>` through infrastructure's reverse proxy (its network `siz` must exist first).
 
+## Delegating work from Claude
+
+[`mcp-server/`](mcp-server/README.md) holds `local-llm`, an MCP server through which Claude Code sessions in the home
+network use Ollama for work that should stay in the house or is bulk work: text, JSON extraction, vision/OCR and
+batches. It wakes deepthought by Wake-on-LAN when needed. infrastructure's `claude_agent` role installs it.
+
 ## Development
 
 ```sh

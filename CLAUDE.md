@@ -44,7 +44,10 @@ passes `--limit deepthought`.
 - `ollama/docker-compose.yaml` – the stack; image pinned by tag and digest, updated by Renovate
 - `ansible/` – `deploy.yaml`, `inventory/hosts.yaml`, `requirements.yaml`, the role `roles/ollama` and its Molecule
   scenario `molecule/default/` (no Docker daemon, no downloads: it checks files, directories and Modelfiles)
-- `tests/` – pytest tests (compose file, rulesets, repo settings, repo hygiene)
+- `mcp-server/` – the MCP server `local-llm` (Python package `local_llm_mcp`): Claude sessions in the home network
+  hand work to Ollama through it (generate, extract, vision, batch, status; Wake-on-LAN of deepthought).
+  infrastructure's `claude_agent` role installs it on the Claude hosts.
+- `tests/` – pytest tests (compose file, MCP server, rulesets, repo settings, repo hygiene)
 
 ## Commands
 

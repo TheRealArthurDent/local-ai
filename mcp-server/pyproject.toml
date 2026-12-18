@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-mcp"
+version = "0.1.0"
+description = "MCP server that hands work to the home lab's local Ollama"
+requires-python = ">=3.13"
+# Pinned, updated by Renovate
+dependencies = [
+  "mcp==2.3.0",
+  "httpx==0.29.0",
+]
+
+[project.scripts]
+local-llm-mcp = "local_llm_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
