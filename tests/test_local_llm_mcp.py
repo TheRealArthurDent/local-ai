@@ -52,6 +52,8 @@ class FakeOllama:
             return httpx.Response(200, json={"models": [{"name": n} for n in self.loaded]})
         if request.url.path == "/api/chat":
             reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
+            if isinstance(reply, Exception):
+                raise reply
             if isinstance(reply, httpx.Response):
                 return reply
             return httpx.Response(200, json={"message": {"role": "assistant", "content": reply}, "done": True})
@@ -72,12 +74,15 @@ class FakeWol:
 def server(fake, wol=None, renderer=None, sleep=None, **config):
     config.setdefault("poll_interval", 0.001)
     config.setdefault("wake_timeout", 1)
+    kwargs = {}
+    if sleep is not None:
+        kwargs["sleep"] = sleep
     return create_server(
         Config(**config),
         transport=httpx.MockTransport(fake.handler),
         wake=wol or FakeWol(),
         render_pdf=renderer,
-        sleep=sleep,
+        **kwargs,
     )
 
 
@@ -226,12 +231,13 @@ async def test_timeouts_are_not_retried():
 
 
 async def test_a_host_that_stays_down_fails_after_all_attempts():
-    fake = FakeOllama(down=100)
+    """A connection error during the chat request itself, not the wake probe, fails only after every attempt."""
+    fake = FakeOllama(replies=[httpx.ConnectError("connection refused")] * 3)
     sleep = RecordingSleep()
     async with Client(server(fake, retries=2, sleep=sleep)) as client:
         result = await client.call_tool("generate", {"prompt": "x"})
     assert "not reachable" in error(result)
-    assert fake.chat_bodies() == []
+    assert len(fake.chat_bodies()) == 3
     assert sleep.calls == [1.0, 2.0]
 
 
