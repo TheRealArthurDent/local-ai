@@ -36,6 +36,8 @@ Environment variables, usually set by a wrapper script that Claude Code starts:
 | `LOCAL_LLM_WOL_BROADCAST` | `255.255.255.255` | Broadcast address for the magic packet |
 | `LOCAL_LLM_WAKE_TIMEOUT` | `180` | Seconds to wait for Ollama after waking |
 | `LOCAL_LLM_REQUEST_TIMEOUT` | `600` | Seconds one request may take |
+| `LOCAL_LLM_RETRIES` | `2` | Extra attempts when Ollama answers 502/503/504 or the connection fails; other errors and timeouts are not retried |
+| `LOCAL_LLM_RETRY_DELAY` | `1.0` | Seconds before the first retry, doubling for every further one |
 
 ## Use
 

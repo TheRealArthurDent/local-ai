@@ -15,17 +15,27 @@ from mcp.server.mcpserver.exceptions import ToolError
 from .config import Config
 
 Wake = Callable[[str, str, int], None]
+Sleep = Callable[[float], Any]
 
 # A sleeping host doesn't see every magic packet: send another this often while it stays silent
 RESEND_INTERVAL = 30
 PROBE_TIMEOUT = 5
+# Statuses worth trying again: the reverse proxy or Ollama is starting, overloaded or busy
+RETRY_STATUSES = (502, 503, 504)
 
 
 class Ollama:
-    def __init__(self, config: Config, wake: Wake, transport: httpx.AsyncBaseTransport | None = None):
+    def __init__(
+        self,
+        config: Config,
+        wake: Wake,
+        transport: httpx.AsyncBaseTransport | None = None,
+        sleep: Sleep = anyio.sleep,
+    ):
         self.config = config
         self.wake = wake
         self.transport = transport
+        self.sleep = sleep
 
     def _client(self, timeout: float) -> httpx.AsyncClient:
         headers = {"Authorization": f"Bearer {self.config.token}"} if self.config.token else {}
@@ -91,7 +101,10 @@ class Ollama:
         schema: dict[str, Any] | None = None,
         max_tokens: int | None = None,
     ) -> str:
-        """One chat turn, not streamed; returns the answer without the model's thinking."""
+        """One chat turn, not streamed; returns the answer without the model's thinking.
+
+        Retried when Ollama answers 502/503/504 or the connection fails (not for other errors or timeouts).
+        """
         user: dict[str, Any] = {"role": "user", "content": prompt}
         if images:
             user["images"] = images
@@ -105,15 +118,25 @@ class Ollama:
             body["format"] = schema
         if max_tokens:
             body["options"] = {"num_predict": max_tokens}
-        try:
-            async with self._client(self.config.request_timeout) as client:
-                response = await client.post("/api/chat", json=body)
-        except httpx.TimeoutException as exc:
-            raise ToolError(f"Ollama did not answer within {self.config.request_timeout:.0f} s.") from exc
-        except httpx.TransportError as exc:
-            raise ToolError(f"Ollama is not reachable: {type(exc).__name__}") from exc
-        self._raise_for_error(response)
-        return response.json().get("message", {}).get("content", "")
+        attempts = 1 + self.config.retries
+        delay = self.config.retry_delay
+        for attempt in range(attempts):
+            try:
+                async with self._client(self.config.request_timeout) as client:
+                    response = await client.post("/api/chat", json=body)
+            except httpx.TimeoutException as exc:
+                raise ToolError(f"Ollama did not answer within {self.config.request_timeout:.0f} s.") from exc
+            except httpx.TransportError as exc:
+                if attempt + 1 >= attempts:
+                    raise ToolError(f"Ollama is not reachable: {type(exc).__name__}") from exc
+            else:
+                if response.status_code == 200:
+                    return response.json().get("message", {}).get("content", "")
+                if response.status_code not in RETRY_STATUSES or attempt + 1 >= attempts:
+                    self._raise_for_error(response)
+            await self.sleep(delay)
+            delay *= 2
+        raise ToolError(f"Ollama answered HTTP {response.status_code} after {attempts} attempts.")
 
     @staticmethod
     def _raise_for_error(response: httpx.Response) -> None:

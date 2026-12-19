@@ -14,7 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from . import files
 from .config import Config
-from .ollama import Ollama, Wake
+from .ollama import Ollama, Sleep, Wake
 from .schema import problems
 from .wol import send_magic_packet
 
@@ -35,8 +35,9 @@ def create_server(
     transport: httpx.AsyncBaseTransport | None = None,
     wake: Wake = send_magic_packet,
     render_pdf: RenderPdf | None = None,
+    sleep: Sleep = anyio.sleep,
 ) -> MCPServer:
-    ollama = Ollama(config, wake=wake, transport=transport)
+    ollama = Ollama(config, wake=wake, transport=transport, sleep=sleep)
     render = render_pdf or files.render_pdf
     server = MCPServer(
         "local-llm",
