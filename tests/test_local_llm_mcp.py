@@ -69,7 +69,7 @@ class FakeWol:
         self.calls.append((mac, broadcast, port))
 
 
-def server(fake, wol=None, renderer=None, **config):
+def server(fake, wol=None, renderer=None, sleep=None, **config):
     config.setdefault("poll_interval", 0.001)
     config.setdefault("wake_timeout", 1)
     return create_server(
@@ -77,6 +77,7 @@ def server(fake, wol=None, renderer=None, **config):
         transport=httpx.MockTransport(fake.handler),
         wake=wol or FakeWol(),
         render_pdf=renderer,
+        sleep=sleep,
     )
 
 
@@ -148,6 +149,90 @@ async def test_prompts_and_answers_are_never_logged(caplog):
         await client.call_tool("generate", {"prompt": f"prompt {CANARY}", "system": CANARY})
         await client.call_tool("generate", {"prompt": f"prompt {CANARY}"})
     assert CANARY not in caplog.text
+
+
+# --- retries
+
+
+class RecordingSleep:
+    """Records the delays chat() waits between attempts, without really waiting."""
+
+    def __init__(self):
+        self.calls = []
+
+    async def __call__(self, seconds):
+        self.calls.append(seconds)
+
+
+async def test_a_502_is_retried_and_then_succeeds():
+    fake = FakeOllama(replies=[httpx.Response(502), httpx.Response(503), "nach drei Versuchen"])
+    sleep = RecordingSleep()
+    async with Client(server(fake, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert text(result) == "nach drei Versuchen"
+    assert len(fake.chat_bodies()) == 3
+    assert sleep.calls == [1.0, 2.0]
+
+
+async def test_a_connection_error_is_retried_and_then_succeeds():
+    fake = FakeOllama(replies=[httpx.ConnectError("unreachable"), "trotz Fehler"])
+    sleep = RecordingSleep()
+    async with Client(server(fake, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert text(result) == "trotz Fehler"
+    assert len(fake.chat_bodies()) == 2
+    assert sleep.calls == [1.0]
+
+
+async def test_the_retries_are_configurable_and_stop_with_the_last_error():
+    fake = FakeOllama(replies=[httpx.Response(504, json={"error": "gateway timeout"})])
+    sleep = RecordingSleep()
+    async with Client(server(fake, retries=3, retry_delay=0.5, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert "HTTP 504" in error(result)
+    assert len(fake.chat_bodies()) == 4  # first attempt plus three retries
+    assert sleep.calls == [0.5, 1.0, 2.0]
+
+
+async def test_zero_retries_stops_after_the_first_attempt():
+    fake = FakeOllama(replies=[httpx.Response(503)])
+    sleep = RecordingSleep()
+    async with Client(server(fake, retries=0, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert "HTTP 503" in error(result)
+    assert len(fake.chat_bodies()) == 1
+    assert sleep.calls == []
+
+
+@pytest.mark.parametrize("status", [400, 404, 500])
+async def test_other_http_errors_are_not_retried(status):
+    fake = FakeOllama(replies=[httpx.Response(status, json={"error": "nope"})])
+    sleep = RecordingSleep()
+    async with Client(server(fake, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert f"HTTP {status}" in error(result)
+    assert len(fake.chat_bodies()) == 1
+    assert sleep.calls == []
+
+
+async def test_timeouts_are_not_retried():
+    fake = FakeOllama(replies=[httpx.ReadTimeout("too slow")])
+    sleep = RecordingSleep()
+    async with Client(server(fake, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert "did not answer within" in error(result)
+    assert len(fake.chat_bodies()) == 1
+    assert sleep.calls == []
+
+
+async def test_a_host_that_stays_down_fails_after_all_attempts():
+    fake = FakeOllama(down=100)
+    sleep = RecordingSleep()
+    async with Client(server(fake, retries=2, sleep=sleep)) as client:
+        result = await client.call_tool("generate", {"prompt": "x"})
+    assert "not reachable" in error(result)
+    assert fake.chat_bodies() == []
+    assert sleep.calls == [1.0, 2.0]
 
 
 # --- extract
@@ -446,6 +531,8 @@ def test_config_from_the_environment(tmp_path):
         "LOCAL_LLM_WOL_MAC": "18:c0:4d:d8:a9:5b",
         "LOCAL_LLM_WOL_BROADCAST": "192.168.1.255",
         "LOCAL_LLM_WAKE_TIMEOUT": "90",
+        "LOCAL_LLM_RETRIES": "5",
+        "LOCAL_LLM_RETRY_DELAY": "2.5",
     }
     config = Config.from_env(env)
     assert config.url == "https://ollama.example"
@@ -456,6 +543,8 @@ def test_config_from_the_environment(tmp_path):
     assert config.wol_mac == "18:c0:4d:d8:a9:5b"
     assert config.wol_broadcast == "192.168.1.255"
     assert config.wake_timeout == 90
+    assert config.retries == 5
+    assert config.retry_delay == 2.5
 
 
 def test_config_defaults_to_the_local_ollama():
@@ -465,6 +554,8 @@ def test_config_defaults_to_the_local_ollama():
     assert config.model == "qwen4-35b-a3b"
     assert config.allowed_dirs == ()
     assert config.wol_mac is None
+    assert config.retries == 2
+    assert config.retry_delay == 1.0
 
 
 def test_the_default_model_is_the_one_the_role_creates():

@@ -26,6 +26,10 @@ class Config:
     poll_interval: float = 5
     # Seconds a single request may take: a cold start loads the model first, an OCR page takes up to a minute
     request_timeout: float = 600
+    # Number of extra attempts after the first one when Ollama answers 502/503/504 or the connection fails
+    retries: int = 2
+    # Seconds to wait before the first retry; doubles for every further retry (1.0, 2.0, 4.0, ...)
+    retry_delay: float = 1.0
     max_file_bytes: int = 25 * 1024 * 1024
     pdf_dpi: int = 150
     max_pdf_pages: int = 20
@@ -44,9 +48,12 @@ class Config:
                           ("WOL_MAC", "wol_mac"), ("WOL_BROADCAST", "wol_broadcast")):
             if value := get(name):
                 settings[key] = value
-        for name, key in (("WAKE_TIMEOUT", "wake_timeout"), ("REQUEST_TIMEOUT", "request_timeout")):
+        for name, key in (("WAKE_TIMEOUT", "wake_timeout"), ("REQUEST_TIMEOUT", "request_timeout"),
+                          ("RETRY_DELAY", "retry_delay")):
             if value := get(name):
                 settings[key] = float(value)
+        if value := get("RETRIES"):
+            settings["retries"] = int(value)
         if dirs := get("ALLOWED_DIRS"):
             settings["allowed_dirs"] = tuple(Path(d) for d in dirs.split(os.pathsep) if d)
         return cls(**settings)
